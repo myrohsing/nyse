@@ -1,0 +1,5 @@
+target/
+data/account.json
+data/nyse_listing.txt
+.vs/
+*.suo

@@ -1,0 +1,358 @@
+# SYMBOL|Name|Sector|Industry|Approx price (USD)|Approx market cap (USD bn)|P/E (0 = unprofitable)|Dividend yield %|Beta
+# Approximate reference values used as the starting point for the simulation. NOT live market data.
+# ---------------- Technology ----------------
+ORCL|Oracle Corporation|Technology|Software - Infrastructure|240|680|42|0.8|1.0
+CRM|Salesforce, Inc.|Technology|Software - Application|260|250|38|0.6|1.2
+IBM|International Business Machines Corporation|Technology|Information Technology Services|260|240|36|2.5|0.7
+ACN|Accenture plc|Technology|Information Technology Services|300|190|23|2.0|1.1
+NOW|ServiceNow, Inc.|Technology|Software - Application|950|195|120|0|1.0
+SNOW|Snowflake Inc.|Technology|Software - Infrastructure|210|70|0|0|1.2
+SAP|SAP SE|Technology|Software - Application|260|310|45|0.9|1.1
+TSM|Taiwan Semiconductor Manufacturing Company|Technology|Semiconductors|230|1190|25|1.3|1.2
+HPQ|HP Inc.|Technology|Computer Hardware|28|26|9|4.0|1.2
+HPE|Hewlett Packard Enterprise Company|Technology|Communication Equipment|22|29|15|2.0|1.3
+DELL|Dell Technologies Inc.|Technology|Computer Hardware|120|85|17|1.5|1.0
+ANET|Arista Networks, Inc.|Technology|Computer Hardware|100|125|42|0|1.4
+NET|Cloudflare, Inc.|Technology|Software - Infrastructure|190|65|0|0|1.1
+XYZ|Block, Inc.|Technology|Software - Infrastructure|70|43|35|0|2.4
+TWLO|Twilio Inc.|Technology|Software - Infrastructure|115|18|0|0|1.3
+U|Unity Software Inc.|Technology|Software - Application|25|10|0|0|2.0
+MSI|Motorola Solutions, Inc.|Technology|Communication Equipment|450|75|30|1.0|0.9
+TEL|TE Connectivity plc|Technology|Electronic Components|175|52|22|1.5|1.3
+APH|Amphenol Corporation|Technology|Electronic Components|110|135|42|0.6|1.2
+GLW|Corning Incorporated|Technology|Electronic Components|60|51|60|2.0|1.0
+KEYS|Keysight Technologies, Inc.|Technology|Scientific & Technical Instruments|170|29|30|0|1.0
+FICO|Fair Isaac Corporation|Technology|Software - Application|1700|42|50|0|1.3
+TYL|Tyler Technologies, Inc.|Technology|Software - Application|600|26|75|0|0.9
+GDDY|GoDaddy Inc.|Technology|Software - Infrastructure|180|25|28|0|1.1
+PSTG|Pure Storage, Inc.|Technology|Computer Hardware|70|23|140|0|1.2
+S|SentinelOne, Inc.|Technology|Software - Infrastructure|18|6|0|0|1.0
+PATH|UiPath Inc.|Technology|Software - Infrastructure|12|6.5|0|0|1.3
+ESTC|Elastic N.V.|Technology|Software - Infrastructure|90|9|0|0|1.1
+AI|C3.ai, Inc.|Technology|Software - Application|20|2.7|0|0|1.8
+FIS|Fidelity National Information Services, Inc.|Technology|Information Technology Services|70|37|15|2.4|0.9
+SONY|Sony Group Corporation|Technology|Consumer Electronics|25|150|18|0.6|0.9
+GRMN|Garmin Ltd.|Technology|Scientific & Technical Instruments|200|38|25|2.0|1.0
+HUBS|HubSpot, Inc.|Technology|Software - Application|500|26|0|0|1.5
+IT|Gartner, Inc.|Technology|Information Technology Services|400|31|28|0|1.2
+EPAM|EPAM Systems, Inc.|Technology|Information Technology Services|170|9.5|21|0|1.3
+TDY|Teledyne Technologies Incorporated|Technology|Scientific & Technical Instruments|500|24|30|0|0.9
+# ---------------- Financials ----------------
+JPM|JPMorgan Chase & Co.|Financials|Banks - Diversified|290|800|13|2.0|1.1
+BAC|Bank of America Corporation|Financials|Banks - Diversified|45|340|13|2.3|1.3
+WFC|Wells Fargo & Company|Financials|Banks - Diversified|75|250|13|2.0|1.1
+C|Citigroup Inc.|Financials|Banks - Diversified|95|175|12|2.2|1.4
+GS|The Goldman Sachs Group, Inc.|Financials|Capital Markets|700|215|16|1.7|1.4
+MS|Morgan Stanley|Financials|Capital Markets|140|225|17|2.8|1.3
+BLK|BlackRock, Inc.|Financials|Asset Management|1050|160|24|2.0|1.3
+SCHW|The Charles Schwab Corporation|Financials|Capital Markets|90|165|21|1.2|0.9
+AXP|American Express Company|Financials|Credit Services|320|225|22|0.9|1.2
+V|Visa Inc.|Financials|Credit Services|340|650|34|0.7|0.9
+MA|Mastercard Incorporated|Financials|Credit Services|570|520|38|0.5|1.0
+BRK.B|Berkshire Hathaway Inc.|Financials|Insurance - Diversified|480|1040|16|0|0.8
+USB|U.S. Bancorp|Financials|Banks - Regional|47|73|11|4.3|1.0
+PNC|The PNC Financial Services Group, Inc.|Financials|Banks - Regional|190|75|13|3.4|1.1
+TFC|Truist Financial Corporation|Financials|Banks - Regional|43|56|12|4.8|1.1
+COF|Capital One Financial Corporation|Financials|Credit Services|210|80|14|1.1|1.3
+BK|The Bank of New York Mellon Corporation|Financials|Banks - Diversified|90|65|14|2.3|1.1
+STT|State Street Corporation|Financials|Asset Management|95|27|11|3.0|1.4
+MET|MetLife, Inc.|Financials|Insurance - Life|80|55|13|2.7|1.0
+PRU|Prudential Financial, Inc.|Financials|Insurance - Life|105|38|14|4.3|1.1
+AIG|American International Group, Inc.|Financials|Insurance - Diversified|80|47|14|1.9|0.8
+TRV|The Travelers Companies, Inc.|Financials|Insurance - Property & Casualty|260|59|13|1.6|0.6
+ALL|The Allstate Corporation|Financials|Insurance - Property & Casualty|200|53|12|1.9|0.5
+CB|Chubb Limited|Financials|Insurance - Property & Casualty|285|115|13|1.3|0.7
+PGR|The Progressive Corporation|Financials|Insurance - Property & Casualty|250|146|15|0.2|0.4
+AFL|Aflac Incorporated|Financials|Insurance - Life|100|55|15|2.0|0.8
+HIG|The Hartford Insurance Group, Inc.|Financials|Insurance - Diversified|125|35|11|1.6|0.7
+MMC|Marsh & McLennan Companies, Inc.|Financials|Insurance Brokers|220|108|24|1.6|0.9
+AON|Aon plc|Financials|Insurance Brokers|360|78|28|0.7|0.9
+SPGI|S&P Global Inc.|Financials|Financial Data & Stock Exchanges|530|162|38|0.7|1.2
+MCO|Moody's Corporation|Financials|Financial Data & Stock Exchanges|480|86|40|0.7|1.3
+ICE|Intercontinental Exchange, Inc.|Financials|Financial Data & Stock Exchanges|170|98|34|1.0|1.0
+BX|Blackstone Inc.|Financials|Asset Management|160|195|40|3.0|1.6
+KKR|KKR & Co. Inc.|Financials|Asset Management|140|125|45|0.5|1.7
+APO|Apollo Global Management, Inc.|Financials|Asset Management|130|75|20|1.4|1.6
+ARES|Ares Management Corporation|Financials|Asset Management|170|55|55|2.3|1.5
+CG|The Carlyle Group Inc.|Financials|Asset Management|55|20|20|2.5|1.6
+AMP|Ameriprise Financial, Inc.|Financials|Asset Management|500|48|15|1.2|1.3
+SYF|Synchrony Financial|Financials|Credit Services|65|25|8|1.9|1.5
+ALLY|Ally Financial Inc.|Financials|Credit Services|38|12|13|3.1|1.4
+RJF|Raymond James Financial, Inc.|Financials|Capital Markets|160|32|15|1.2|1.0
+KEY|KeyCorp|Financials|Banks - Regional|18|19|14|4.5|1.2
+RF|Regions Financial Corporation|Financials|Banks - Regional|26|23|11|3.7|1.2
+CFG|Citizens Financial Group, Inc.|Financials|Banks - Regional|47|21|13|3.5|1.2
+MTB|M&T Bank Corporation|Financials|Banks - Regional|190|31|12|3.2|0.7
+GPN|Global Payments Inc.|Financials|Specialty Business Services|80|19|11|1.0|1.0
+WRB|W. R. Berkley Corporation|Financials|Insurance - Property & Casualty|70|27|15|0.5|0.5
+CINF|Cincinnati Financial Corporation|Financials|Insurance - Property & Casualty|150|24|14|2.0|0.7
+# ---------------- Healthcare ----------------
+JNJ|Johnson & Johnson|Healthcare|Drug Manufacturers - General|160|390|17|3.0|0.5
+LLY|Eli Lilly and Company|Healthcare|Drug Manufacturers - General|800|760|45|0.6|0.4
+UNH|UnitedHealth Group Incorporated|Healthcare|Healthcare Plans|330|300|14|2.7|0.5
+MRK|Merck & Co., Inc.|Healthcare|Drug Manufacturers - General|85|215|11|3.7|0.4
+ABBV|AbbVie Inc.|Healthcare|Drug Manufacturers - General|190|335|60|3.4|0.6
+PFE|Pfizer Inc.|Healthcare|Drug Manufacturers - General|26|150|18|6.5|0.6
+TMO|Thermo Fisher Scientific Inc.|Healthcare|Diagnostics & Research|520|195|25|0.3|0.8
+ABT|Abbott Laboratories|Healthcare|Medical Devices|130|225|17|1.9|0.7
+DHR|Danaher Corporation|Healthcare|Diagnostics & Research|220|160|30|0.5|0.9
+BMY|Bristol-Myers Squibb Company|Healthcare|Drug Manufacturers - General|50|100|0|4.8|0.5
+CVS|CVS Health Corporation|Healthcare|Healthcare Plans|65|82|18|3.9|0.6
+CI|The Cigna Group|Healthcare|Healthcare Plans|285|78|14|1.9|0.5
+ELV|Elevance Health, Inc.|Healthcare|Healthcare Plans|330|75|13|1.8|0.6
+HUM|Humana Inc.|Healthcare|Healthcare Plans|260|31|20|1.2|0.5
+MCK|McKesson Corporation|Healthcare|Medical Distribution|700|90|27|0.4|0.5
+CAH|Cardinal Health, Inc.|Healthcare|Medical Distribution|150|36|22|1.4|0.6
+COR|Cencora, Inc.|Healthcare|Medical Distribution|280|55|28|0.7|0.5
+SYK|Stryker Corporation|Healthcare|Medical Devices|380|145|45|0.9|0.9
+BSX|Boston Scientific Corporation|Healthcare|Medical Devices|100|150|55|0|0.8
+MDT|Medtronic plc|Healthcare|Medical Devices|90|115|25|3.1|0.8
+ZTS|Zoetis Inc.|Healthcare|Drug Manufacturers - Specialty|160|72|28|1.4|0.9
+BDX|Becton, Dickinson and Company|Healthcare|Medical Instruments & Supplies|190|55|32|2.1|0.4
+EW|Edwards Lifesciences Corporation|Healthcare|Medical Devices|75|45|30|0|1.0
+HCA|HCA Healthcare, Inc.|Healthcare|Medical Care Facilities|400|95|17|0.7|1.5
+A|Agilent Technologies, Inc.|Healthcare|Diagnostics & Research|130|37|28|0.7|1.2
+IQV|IQVIA Holdings Inc.|Healthcare|Diagnostics & Research|190|33|20|0|1.4
+WAT|Waters Corporation|Healthcare|Diagnostics & Research|380|22|32|0|1.0
+MTD|Mettler-Toledo International Inc.|Healthcare|Diagnostics & Research|1300|27|30|0|1.2
+RMD|ResMed Inc.|Healthcare|Medical Instruments & Supplies|260|38|28|0.8|0.7
+DGX|Quest Diagnostics Incorporated|Healthcare|Diagnostics & Research|175|20|21|1.7|0.6
+LH|Labcorp Holdings Inc.|Healthcare|Diagnostics & Research|260|21|27|1.1|0.8
+ZBH|Zimmer Biomet Holdings, Inc.|Healthcare|Medical Devices|95|19|22|0.9|1.0
+BAX|Baxter International Inc.|Healthcare|Medical Instruments & Supplies|25|13|0|3.0|0.6
+TEVA|Teva Pharmaceutical Industries Limited|Healthcare|Drug Manufacturers - Specialty|20|23|0|0|1.1
+NVS|Novartis AG|Healthcare|Drug Manufacturers - General|125|255|18|3.3|0.5
+NVO|Novo Nordisk A/S|Healthcare|Drug Manufacturers - General|55|245|15|2.4|0.6
+GSK|GSK plc|Healthcare|Drug Manufacturers - General|40|82|14|3.8|0.5
+DVA|DaVita Inc.|Healthcare|Medical Care Facilities|140|11|14|0|0.9
+UHS|Universal Health Services, Inc.|Healthcare|Medical Care Facilities|190|12|11|0.4|1.2
+THC|Tenet Healthcare Corporation|Healthcare|Medical Care Facilities|160|15|10|0|1.8
+# ---------------- Consumer Discretionary ----------------
+HD|The Home Depot, Inc.|Consumer Discretionary|Home Improvement Retail|400|395|25|2.4|1.0
+MCD|McDonald's Corporation|Consumer Discretionary|Restaurants|300|215|26|2.3|0.6
+NKE|NIKE, Inc.|Consumer Discretionary|Footwear & Accessories|70|105|28|2.1|1.1
+LOW|Lowe's Companies, Inc.|Consumer Discretionary|Home Improvement Retail|250|140|21|1.8|1.1
+TJX|The TJX Companies, Inc.|Consumer Discretionary|Apparel Retail|125|140|30|1.2|0.9
+CMG|Chipotle Mexican Grill, Inc.|Consumer Discretionary|Restaurants|55|75|40|0|1.3
+AZO|AutoZone, Inc.|Consumer Discretionary|Specialty Retail|3800|63|24|0|0.6
+GM|General Motors Company|Consumer Discretionary|Auto Manufacturers|52|50|7|0.9|1.3
+F|Ford Motor Company|Consumer Discretionary|Auto Manufacturers|11|44|11|5.4|1.5
+RACE|Ferrari N.V.|Consumer Discretionary|Auto Manufacturers|450|105|50|0.7|1.0
+TM|Toyota Motor Corporation|Consumer Discretionary|Auto Manufacturers|190|250|8|2.8|0.6
+HMC|Honda Motor Co., Ltd.|Consumer Discretionary|Auto Manufacturers|30|45|8|4.5|0.7
+HLT|Hilton Worldwide Holdings Inc.|Consumer Discretionary|Lodging|260|62|40|0.3|1.2
+RCL|Royal Caribbean Cruises Ltd.|Consumer Discretionary|Travel Services|300|80|20|1.0|2.0
+CCL|Carnival Corporation & plc|Consumer Discretionary|Travel Services|28|38|13|0|2.5
+NCLH|Norwegian Cruise Line Holdings Ltd.|Consumer Discretionary|Travel Services|20|9|11|0|2.2
+YUM|Yum! Brands, Inc.|Consumer Discretionary|Restaurants|145|40|27|1.9|0.8
+DRI|Darden Restaurants, Inc.|Consumer Discretionary|Restaurants|200|23|22|3.0|1.1
+DECK|Deckers Outdoor Corporation|Consumer Discretionary|Footwear & Accessories|110|17|18|0|1.1
+BBY|Best Buy Co., Inc.|Consumer Discretionary|Specialty Retail|75|16|15|4.9|1.5
+TGT|Target Corporation|Consumer Discretionary|Discount Stores|100|46|11|4.5|1.0
+BABA|Alibaba Group Holding Limited|Consumer Discretionary|Internet Retail|120|285|16|1.0|0.4
+SE|Sea Limited|Consumer Discretionary|Internet Retail|140|85|40|0|1.6
+CPNG|Coupang, Inc.|Consumer Discretionary|Internet Retail|30|55|60|0|1.4
+LVS|Las Vegas Sands Corp.|Consumer Discretionary|Resorts & Casinos|50|35|23|1.6|1.1
+MGM|MGM Resorts International|Consumer Discretionary|Resorts & Casinos|35|10|15|0|1.6
+WYNN|Wynn Resorts, Limited|Consumer Discretionary|Resorts & Casinos|90|10|16|1.1|1.7
+TPR|Tapestry, Inc.|Consumer Discretionary|Luxury Goods|100|21|20|1.5|1.5
+RL|Ralph Lauren Corporation|Consumer Discretionary|Apparel Manufacturing|280|17|21|1.1|1.4
+VFC|V.F. Corporation|Consumer Discretionary|Apparel Manufacturing|20|8|0|2.7|1.5
+LEN|Lennar Corporation|Consumer Discretionary|Residential Construction|130|35|11|1.2|1.5
+DHI|D.R. Horton, Inc.|Consumer Discretionary|Residential Construction|150|45|11|1.0|1.3
+PHM|PulteGroup, Inc.|Consumer Discretionary|Residential Construction|115|23|9|0.7|1.4
+NVR|NVR, Inc.|Consumer Discretionary|Residential Construction|8000|25|15|0|1.0
+TOL|Toll Brothers, Inc.|Consumer Discretionary|Residential Construction|140|14|10|0.7|1.6
+GPC|Genuine Parts Company|Consumer Discretionary|Auto Parts|130|18|20|3.0|0.9
+KMX|CarMax, Inc.|Consumer Discretionary|Auto & Truck Dealerships|60|9|17|0|1.6
+CVNA|Carvana Co.|Consumer Discretionary|Auto & Truck Dealerships|330|45|90|0|3.0
+LEVI|Levi Strauss & Co.|Consumer Discretionary|Apparel Manufacturing|22|9|18|2.4|1.2
+ANF|Abercrombie & Fitch Co.|Consumer Discretionary|Apparel Retail|90|4.5|8|0|1.4
+# ---------------- Consumer Staples ----------------
+PG|The Procter & Gamble Company|Consumer Staples|Household & Personal Products|160|375|25|2.5|0.4
+KO|The Coca-Cola Company|Consumer Staples|Beverages - Non-Alcoholic|70|300|26|2.9|0.6
+PM|Philip Morris International Inc.|Consumer Staples|Tobacco|160|250|28|3.2|0.6
+MO|Altria Group, Inc.|Consumer Staples|Tobacco|60|100|10|7.0|0.7
+CL|Colgate-Palmolive Company|Consumer Staples|Household & Personal Products|90|72|25|2.3|0.4
+KMB|Kimberly-Clark Corporation|Consumer Staples|Household & Personal Products|125|41|18|3.9|0.4
+GIS|General Mills, Inc.|Consumer Staples|Packaged Foods|55|30|14|4.5|0.1
+HSY|The Hershey Company|Consumer Staples|Confectioners|170|34|22|3.0|0.4
+STZ|Constellation Brands, Inc.|Consumer Staples|Beverages - Wineries & Distilleries|170|30|14|2.5|0.9
+BUD|Anheuser-Busch InBev SA/NV|Consumer Staples|Beverages - Brewers|65|130|19|1.2|0.9
+DEO|Diageo plc|Consumer Staples|Beverages - Wineries & Distilleries|105|59|16|4.2|0.6
+TAP|Molson Coors Beverage Company|Consumer Staples|Beverages - Brewers|55|11|10|3.1|0.8
+SYY|Sysco Corporation|Consumer Staples|Food Distribution|80|39|20|2.6|0.9
+ADM|Archer-Daniels-Midland Company|Consumer Staples|Farm Products|55|26|15|3.4|0.7
+BG|Bunge Global SA|Consumer Staples|Farm Products|90|13|11|3.2|0.9
+TSN|Tyson Foods, Inc.|Consumer Staples|Packaged Foods|55|20|18|3.5|0.7
+HRL|Hormel Foods Corporation|Consumer Staples|Packaged Foods|28|15|22|3.9|0.4
+CAG|Conagra Brands, Inc.|Consumer Staples|Packaged Foods|25|12|10|7.0|0.3
+CPB|The Campbell's Company|Consumer Staples|Packaged Foods|32|10|11|4.6|0.2
+SJM|The J. M. Smucker Company|Consumer Staples|Packaged Foods|105|11|0|4.0|0.3
+MKC|McCormick & Company, Incorporated|Consumer Staples|Packaged Foods|75|20|24|2.3|0.7
+CLX|The Clorox Company|Consumer Staples|Household & Personal Products|125|15|20|4.0|0.4
+CHD|Church & Dwight Co., Inc.|Consumer Staples|Household & Personal Products|95|23|26|1.2|0.5
+EL|The Estee Lauder Companies Inc.|Consumer Staples|Household & Personal Products|80|29|0|1.9|1.1
+KR|The Kroger Co.|Consumer Staples|Grocery Stores|65|45|18|2.0|0.5
+DG|Dollar General Corporation|Consumer Staples|Discount Stores|105|23|19|2.2|0.4
+BTI|British American Tobacco p.l.c.|Consumer Staples|Tobacco|45|100|10|6.5|0.5
+UL|Unilever PLC|Consumer Staples|Household & Personal Products|60|150|20|3.2|0.3
+# ---------------- Energy ----------------
+XOM|Exxon Mobil Corporation|Energy|Oil & Gas Integrated|115|490|15|3.4|0.5
+CVX|Chevron Corporation|Energy|Oil & Gas Integrated|155|270|18|4.4|0.8
+COP|ConocoPhillips|Energy|Oil & Gas E&P|95|120|12|3.2|0.6
+EOG|EOG Resources, Inc.|Energy|Oil & Gas E&P|115|62|10|3.3|0.7
+SLB|SLB N.V.|Energy|Oil & Gas Equipment & Services|36|50|12|3.4|1.0
+OXY|Occidental Petroleum Corporation|Energy|Oil & Gas E&P|45|45|16|2.1|0.9
+MPC|Marathon Petroleum Corporation|Energy|Oil & Gas Refining & Marketing|175|55|14|1.7|1.0
+PSX|Phillips 66|Energy|Oil & Gas Refining & Marketing|130|53|25|3.2|0.7
+VLO|Valero Energy Corporation|Energy|Oil & Gas Refining & Marketing|145|45|20|2.9|0.9
+WMB|The Williams Companies, Inc.|Energy|Oil & Gas Midstream|60|73|30|3.3|0.8
+KMI|Kinder Morgan, Inc.|Energy|Oil & Gas Midstream|27|60|22|4.1|0.7
+OKE|ONEOK, Inc.|Energy|Oil & Gas Midstream|80|50|16|5.0|1.0
+HAL|Halliburton Company|Energy|Oil & Gas Equipment & Services|24|21|10|2.9|1.2
+DVN|Devon Energy Corporation|Energy|Oil & Gas E&P|35|22|8|3.5|1.2
+CTRA|Coterra Energy Inc.|Energy|Oil & Gas E&P|25|19|14|3.3|0.7
+EQT|EQT Corporation|Energy|Oil & Gas E&P|55|33|20|1.1|0.9
+APA|APA Corporation|Energy|Oil & Gas E&P|20|7|6|5.0|1.6
+TRGP|Targa Resources Corp.|Energy|Oil & Gas Midstream|190|41|28|2.2|1.4
+EPD|Enterprise Products Partners L.P.|Energy|Oil & Gas Midstream|32|70|12|6.8|0.7
+ET|Energy Transfer LP|Energy|Oil & Gas Midstream|17|58|13|7.2|1.0
+SHEL|Shell plc|Energy|Oil & Gas Integrated|70|210|15|4.0|0.6
+BP|BP p.l.c.|Energy|Oil & Gas Integrated|31|85|0|5.5|0.6
+TTE|TotalEnergies SE|Energy|Oil & Gas Integrated|60|140|8|5.5|0.6
+EQNR|Equinor ASA|Energy|Oil & Gas Integrated|24|70|9|6.0|0.5
+CNQ|Canadian Natural Resources Limited|Energy|Oil & Gas E&P|30|63|12|5.0|1.1
+SU|Suncor Energy Inc.|Energy|Oil & Gas Integrated|38|47|11|4.0|1.0
+# ---------------- Industrials ----------------
+CAT|Caterpillar Inc.|Industrials|Farm & Heavy Construction Machinery|450|210|20|1.4|1.0
+DE|Deere & Company|Industrials|Farm & Heavy Construction Machinery|480|130|20|1.4|1.0
+GE|GE Aerospace|Industrials|Aerospace & Defense|280|295|38|0.5|1.1
+GEV|GE Vernova Inc.|Industrials|Specialty Industrial Machinery|600|165|60|0.1|1.5
+RTX|RTX Corporation|Industrials|Aerospace & Defense|160|215|36|1.6|0.7
+LMT|Lockheed Martin Corporation|Industrials|Aerospace & Defense|470|110|18|2.9|0.3
+NOC|Northrop Grumman Corporation|Industrials|Aerospace & Defense|580|83|20|1.6|0.3
+GD|General Dynamics Corporation|Industrials|Aerospace & Defense|340|92|21|1.8|0.4
+BA|The Boeing Company|Industrials|Aerospace & Defense|215|160|0|0|1.4
+UPS|United Parcel Service, Inc.|Industrials|Integrated Freight & Logistics|95|80|15|7.0|1.1
+FDX|FedEx Corporation|Industrials|Integrated Freight & Logistics|260|62|15|1.9|1.3
+UNP|Union Pacific Corporation|Industrials|Railroads|230|138|22|2.2|1.0
+NSC|Norfolk Southern Corporation|Industrials|Railroads|280|63|23|1.9|1.3
+MMM|3M Company|Industrials|Conglomerates|150|82|20|1.9|1.0
+EMR|Emerson Electric Co.|Industrials|Specialty Industrial Machinery|130|74|30|1.6|1.3
+ETN|Eaton Corporation plc|Industrials|Specialty Industrial Machinery|330|130|32|1.1|1.1
+PH|Parker-Hannifin Corporation|Industrials|Specialty Industrial Machinery|700|90|28|0.9|1.3
+ITW|Illinois Tool Works Inc.|Industrials|Specialty Industrial Machinery|260|77|24|2.4|1.0
+CMI|Cummins Inc.|Industrials|Specialty Industrial Machinery|380|52|18|2.0|1.0
+WM|Waste Management, Inc.|Industrials|Waste Management|225|90|33|1.5|0.7
+RSG|Republic Services, Inc.|Industrials|Waste Management|245|77|34|1.0|0.7
+LUV|Southwest Airlines Co.|Industrials|Airlines|33|17|40|1.6|1.2
+DAL|Delta Air Lines, Inc.|Industrials|Airlines|60|39|9|1.1|1.4
+URI|United Rentals, Inc.|Industrials|Rental & Leasing Services|800|52|19|0.9|1.7
+TT|Trane Technologies plc|Industrials|Building Products & Equipment|420|94|32|0.9|1.1
+CARR|Carrier Global Corporation|Industrials|Building Products & Equipment|65|56|27|1.3|1.3
+OTIS|Otis Worldwide Corporation|Industrials|Specialty Industrial Machinery|95|38|24|1.6|0.9
+JCI|Johnson Controls International plc|Industrials|Building Products & Equipment|105|70|30|1.4|1.3
+GWW|W.W. Grainger, Inc.|Industrials|Industrial Distribution|1000|48|26|0.8|1.0
+DOV|Dover Corporation|Industrials|Specialty Industrial Machinery|190|26|24|1.0|1.3
+XYL|Xylem Inc.|Industrials|Specialty Industrial Machinery|130|32|31|1.2|1.0
+ROK|Rockwell Automation, Inc.|Industrials|Specialty Industrial Machinery|360|41|32|1.3|1.4
+AME|AMETEK, Inc.|Industrials|Specialty Industrial Machinery|185|43|28|0.6|1.1
+IR|Ingersoll Rand Inc.|Industrials|Specialty Industrial Machinery|85|34|35|0.1|1.4
+SWK|Stanley Black & Decker, Inc.|Industrials|Tools & Accessories|75|11|0|4.5|1.2
+TDG|TransDigm Group Incorporated|Industrials|Aerospace & Defense|1350|75|32|0|1.2
+HWM|Howmet Aerospace Inc.|Industrials|Aerospace & Defense|180|72|55|0.2|1.3
+LHX|L3Harris Technologies, Inc.|Industrials|Aerospace & Defense|270|51|30|1.5|0.6
+TXT|Textron Inc.|Industrials|Aerospace & Defense|80|15|17|0.1|1.0
+HII|Huntington Ingalls Industries, Inc.|Industrials|Aerospace & Defense|270|10|22|1.5|0.4
+UBER|Uber Technologies, Inc.|Industrials|Integrated Freight & Logistics|85|175|16|0|1.3
+VRT|Vertiv Holdings Co|Industrials|Electrical Equipment & Parts|130|50|50|0.1|1.7
+PWR|Quanta Services, Inc.|Industrials|Engineering & Construction|400|60|55|0.1|1.0
+EME|EMCOR Group, Inc.|Industrials|Engineering & Construction|500|23|23|0.2|1.1
+FIX|Comfort Systems USA, Inc.|Industrials|Engineering & Construction|700|25|35|0.3|1.4
+CNH|CNH Industrial N.V.|Industrials|Farm & Heavy Construction Machinery|12|15|13|2.1|1.3
+PNR|Pentair plc|Industrials|Specialty Industrial Machinery|105|17|25|0.9|1.1
+# ---------------- Materials ----------------
+SHW|The Sherwin-Williams Company|Materials|Specialty Chemicals|350|88|32|0.8|1.2
+APD|Air Products and Chemicals, Inc.|Materials|Specialty Chemicals|270|60|27|2.7|0.8
+ECL|Ecolab Inc.|Materials|Specialty Chemicals|270|77|36|1.0|1.0
+FCX|Freeport-McMoRan Inc.|Materials|Copper|42|60|30|1.4|1.6
+NEM|Newmont Corporation|Materials|Gold|70|77|15|1.4|0.5
+DOW|Dow Inc.|Materials|Chemicals|25|18|0|5.5|1.3
+DD|DuPont de Nemours, Inc.|Materials|Specialty Chemicals|80|33|35|1.8|1.2
+LYB|LyondellBasell Industries N.V.|Materials|Chemicals|55|18|0|9.0|1.1
+NUE|Nucor Corporation|Materials|Steel|140|33|20|1.4|1.7
+MLM|Martin Marietta Materials, Inc.|Materials|Building Materials|580|36|30|0.5|0.9
+VMC|Vulcan Materials Company|Materials|Building Materials|280|37|35|0.7|0.9
+CTVA|Corteva, Inc.|Materials|Agricultural Inputs|60|41|27|1.1|0.7
+MOS|The Mosaic Company|Materials|Agricultural Inputs|30|10|0|3.0|1.1
+CF|CF Industries Holdings, Inc.|Materials|Agricultural Inputs|85|15|13|2.3|0.7
+IFF|International Flavors & Fragrances Inc.|Materials|Specialty Chemicals|80|20|0|2.0|1.0
+PPG|PPG Industries, Inc.|Materials|Specialty Chemicals|110|25|16|2.4|1.1
+ALB|Albemarle Corporation|Materials|Specialty Chemicals|80|9|0|2.0|1.6
+BHP|BHP Group Limited|Materials|Other Industrial Metals & Mining|52|132|12|5.0|0.9
+RIO|Rio Tinto Group|Materials|Other Industrial Metals & Mining|65|105|10|6.0|0.8
+VALE|Vale S.A.|Materials|Other Industrial Metals & Mining|10|45|7|7.0|0.9
+SCCO|Southern Copper Corporation|Materials|Copper|115|92|24|2.7|1.3
+GOLD|Barrick Mining Corporation|Materials|Gold|22|38|14|2.0|0.6
+AA|Alcoa Corporation|Materials|Aluminum|32|8|12|1.0|2.0
+# ---------------- Utilities ----------------
+NEE|NextEra Energy, Inc.|Utilities|Utilities - Regulated Electric|75|155|20|3.0|0.7
+SO|The Southern Company|Utilities|Utilities - Regulated Electric|90|98|23|3.3|0.5
+DUK|Duke Energy Corporation|Utilities|Utilities - Regulated Electric|120|93|20|3.5|0.5
+D|Dominion Energy, Inc.|Utilities|Utilities - Regulated Electric|55|47|19|4.8|0.7
+AEP|American Electric Power Company, Inc.|Utilities|Utilities - Regulated Electric|110|58|19|3.6|0.6
+SRE|Sempra|Utilities|Utilities - Diversified|85|56|18|3.0|0.8
+EXC|Exelon Corporation|Utilities|Utilities - Regulated Electric|43|43|17|3.6|0.6
+PCG|PG&E Corporation|Utilities|Utilities - Regulated Electric|16|36|12|0.3|0.9
+ED|Consolidated Edison, Inc.|Utilities|Utilities - Regulated Electric|105|37|18|3.4|0.3
+EIX|Edison International|Utilities|Utilities - Regulated Electric|55|21|8|5.5|0.8
+WEC|WEC Energy Group, Inc.|Utilities|Utilities - Regulated Electric|110|35|21|3.2|0.5
+ES|Eversource Energy|Utilities|Utilities - Regulated Electric|65|24|17|4.6|0.8
+DTE|DTE Energy Company|Utilities|Utilities - Regulated Electric|130|27|18|3.2|0.6
+PPL|PPL Corporation|Utilities|Utilities - Regulated Electric|35|26|25|3.1|0.9
+AEE|Ameren Corporation|Utilities|Utilities - Regulated Electric|100|27|20|2.8|0.6
+FE|FirstEnergy Corp.|Utilities|Utilities - Regulated Electric|43|25|18|4.1|0.5
+ETR|Entergy Corporation|Utilities|Utilities - Regulated Electric|90|40|22|2.4|0.7
+CNP|CenterPoint Energy, Inc.|Utilities|Utilities - Regulated Electric|35|23|22|2.7|0.9
+NRG|NRG Energy, Inc.|Utilities|Independent Power Producers|150|29|18|1.0|1.1
+VST|Vistra Corp.|Utilities|Independent Power Producers|180|62|28|0.5|1.2
+AWK|American Water Works Company, Inc.|Utilities|Utilities - Regulated Water|135|26|24|2.3|0.8
+# ---------------- Real Estate ----------------
+PLD|Prologis, Inc.|Real Estate|REIT - Industrial|115|106|35|3.6|1.1
+AMT|American Tower Corporation|Real Estate|REIT - Specialty|205|96|38|3.0|0.9
+WELL|Welltower Inc.|Real Estate|REIT - Healthcare Facilities|160|105|90|1.5|0.8
+SPG|Simon Property Group, Inc.|Real Estate|REIT - Retail|175|57|27|4.6|1.3
+O|Realty Income Corporation|Real Estate|REIT - Retail|58|52|55|5.6|0.8
+PSA|Public Storage|Real Estate|REIT - Specialty|290|51|30|4.1|0.9
+DLR|Digital Realty Trust, Inc.|Real Estate|REIT - Specialty|165|55|45|3.0|1.0
+CCI|Crown Castle Inc.|Real Estate|REIT - Specialty|105|46|0|5.5|0.9
+VICI|VICI Properties Inc.|Real Estate|REIT - Diversified|31|33|12|5.5|0.8
+EXR|Extra Space Storage Inc.|Real Estate|REIT - Specialty|140|30|32|4.3|0.9
+AVB|AvalonBay Communities, Inc.|Real Estate|REIT - Residential|200|28|27|3.6|0.9
+EQR|Equity Residential|Real Estate|REIT - Residential|65|25|26|4.0|0.8
+IRM|Iron Mountain Incorporated|Real Estate|REIT - Specialty|100|30|0|3.0|1.1
+CBRE|CBRE Group, Inc.|Real Estate|Real Estate Services|150|45|35|0|1.3
+ARE|Alexandria Real Estate Equities, Inc.|Real Estate|REIT - Office|80|14|0|7.0|1.1
+VTR|Ventas, Inc.|Real Estate|REIT - Healthcare Facilities|65|29|0|2.8|0.8
+INVH|Invitation Homes Inc.|Real Estate|REIT - Residential|29|18|40|3.8|0.9
+MAA|Mid-America Apartment Communities, Inc.|Real Estate|REIT - Residential|150|18|30|4.1|0.8
+ESS|Essex Property Trust, Inc.|Real Estate|REIT - Residential|280|18|30|3.5|0.8
+KIM|Kimco Realty Corporation|Real Estate|REIT - Retail|22|15|27|4.3|1.2
+REG|Regency Centers Corporation|Real Estate|REIT - Retail|70|13|30|3.8|0.9
+HST|Host Hotels & Resorts, Inc.|Real Estate|REIT - Hotel & Motel|16|11|17|4.5|1.2
+# ---------------- Communication Services ----------------
+DIS|The Walt Disney Company|Communication Services|Entertainment|115|210|23|0.8|1.4
+T|AT&T Inc.|Communication Services|Telecom Services|27|195|17|4.1|0.6
+VZ|Verizon Communications Inc.|Communication Services|Telecom Services|42|177|9|6.5|0.4
+OMC|Omnicom Group Inc.|Communication Services|Advertising Agencies|78|15|12|2.8|1.0
+IPG|The Interpublic Group of Companies, Inc.|Communication Services|Advertising Agencies|28|10|14|4.5|1.0
+LYV|Live Nation Entertainment, Inc.|Communication Services|Entertainment|140|32|45|0|1.3
+SPOT|Spotify Technology S.A.|Communication Services|Internet Content & Information|650|130|60|0|1.5
+RBLX|Roblox Corporation|Communication Services|Electronic Gaming & Multimedia|100|68|0|0|1.4
+PINS|Pinterest, Inc.|Communication Services|Internet Content & Information|35|24|20|0|1.3
+SNAP|Snap Inc.|Communication Services|Internet Content & Information|9|15|0|0|1.0
+NYT|The New York Times Company|Communication Services|Publishing|55|9|30|0.9|1.0
+AMX|America Movil, S.A.B. de C.V.|Communication Services|Telecom Services|16|48|18|2.5|0.7
+TME|Tencent Music Entertainment Group|Communication Services|Internet Content & Information|17|27|22|0|1.0
+BCE|BCE Inc.|Communication Services|Telecom Services|24|22|0|9.0|0.4

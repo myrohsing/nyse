@@ -1,0 +1,27 @@
+# symbol|name|sector|industry|price_usd|mcap_usd_bn|pe|div_yield_pct|beta  (approximate reference values converted to USD at fixed rates; edit freely)
+RELIANCE.NS|Reliance Industries Limited|Energy|Conglomerate|17|240|24|0.4|0.9
+TCS.NS|Tata Consultancy Services Limited|Technology|IT Services|35|128|22|3.5|0.7
+HDFCBANK.NS|HDFC Bank Limited|Financials|Banks|11.4|170|19|1.1|0.8
+INFY.NS|Infosys Limited|Technology|IT Services|17.6|75|22|3.0|0.8
+ICICIBANK.NS|ICICI Bank Limited|Financials|Banks|15.3|108|18|0.8|0.9
+BHARTIARTL.NS|Bharti Airtel Limited|Communication Services|Telecom|22.7|135|35|0.8|0.7
+SBIN.NS|State Bank of India|Financials|Banks|10.2|100|10|1.8|1.1
+ITC.NS|ITC Limited|Consumer Staples|Tobacco & FMCG|4.7|58|26|3.3|0.6
+LT.NS|Larsen & Toubro Limited|Industrials|Engineering & Construction|44|70|32|0.9|1.1
+HINDUNILVR.NS|Hindustan Unilever Limited|Consumer Staples|Household Products|27|65|55|1.7|0.4
+KOTAKBANK.NS|Kotak Mahindra Bank Limited|Financials|Banks|24|48|18|0.1|0.9
+AXISBANK.NS|Axis Bank Limited|Financials|Banks|13.6|42|13|0.1|1.1
+BAJFINANCE.NS|Bajaj Finance Limited|Financials|Consumer Finance|11.4|80|33|0.5|1.2
+MARUTI.NS|Maruti Suzuki India Limited|Consumer Discretionary|Auto Manufacturers|176|55|27|0.9|0.9
+SUNPHARMA.NS|Sun Pharmaceutical Industries Limited|Healthcare|Pharmaceuticals|19.9|55|35|0.8|0.7
+TATAMOTORS.NS|Tata Motors Limited|Consumer Discretionary|Auto Manufacturers|8|29|8|0.8|1.3
+TATASTEEL.NS|Tata Steel Limited|Materials|Steel|1.9|24|0|2.0|1.3
+NTPC.NS|NTPC Limited|Utilities|Power Generation|3.8|37|15|2.5|0.8
+ONGC.NS|Oil and Natural Gas Corporation Limited|Energy|Oil & Gas|2.7|34|8|4.5|1.0
+WIPRO.NS|Wipro Limited|Technology|IT Services|2.95|31|20|2.0|0.8
+ASIANPAINT.NS|Asian Paints Limited|Materials|Paints|32|31|55|1.2|0.7
+TITAN.NS|Titan Company Limited|Consumer Discretionary|Jewellery|42|42|80|0.3|1.0
+ULTRACEMCO.NS|UltraTech Cement Limited|Materials|Cement|136|40|40|0.6|0.8
+ADANIENT.NS|Adani Enterprises Limited|Industrials|Conglomerate|27|36|70|0.1|1.6
+HCLTECH.NS|HCL Technologies Limited|Technology|IT Services|18|49|23|3.5|0.8
+POWERGRID.NS|Power Grid Corporation of India Limited|Utilities|Power Transmission|3.2|30|17|3.5|0.7

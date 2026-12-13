@@ -1,0 +1,24 @@
+# symbol|name|sector|industry|price_usd|mcap_usd_bn|pe|div_yield_pct|beta  (approximate reference values converted to USD at fixed rates; edit freely)
+7203.T|Toyota Motor Corporation|Consumer Discretionary|Auto Manufacturers|19.3|260|9|3.0|0.7
+6758.T|Sony Group Corporation|Technology|Consumer Electronics|26.7|160|18|0.6|1.0
+8306.T|Mitsubishi UFJ Financial Group, Inc.|Financials|Banks|18|215|13|2.5|0.8
+9984.T|SoftBank Group Corp.|Communication Services|Investment Holding|133|190|10|0.2|1.6
+6861.T|Keyence Corporation|Technology|Electronic Equipment|367|88|35|0.5|0.9
+8035.T|Tokyo Electron Limited|Technology|Semiconductor Equipment|200|95|25|2.0|1.7
+9983.T|Fast Retailing Co., Ltd.|Consumer Discretionary|Apparel Retail|333|105|38|0.8|0.7
+6501.T|Hitachi, Ltd.|Industrials|Conglomerates|27|120|22|1.2|0.9
+8316.T|Sumitomo Mitsui Financial Group, Inc.|Financials|Banks|29|112|12|3.0|0.8
+9432.T|Nippon Telegraph and Telephone Corporation|Communication Services|Telecom|1.03|90|11|3.2|0.3
+6098.T|Recruit Holdings Co., Ltd.|Industrials|Staffing|53|85|30|0.6|1.1
+4063.T|Shin-Etsu Chemical Co., Ltd.|Materials|Chemicals|32|65|20|2.5|1.0
+7974.T|Nintendo Co., Ltd.|Communication Services|Gaming|80|93|30|1.5|0.8
+8058.T|Mitsubishi Corporation|Industrials|Trading Company|20|75|12|3.0|0.8
+8001.T|ITOCHU Corporation|Industrials|Trading Company|53|80|12|2.5|0.8
+4502.T|Takeda Pharmaceutical Company Limited|Healthcare|Pharmaceuticals|28.7|45|0|4.5|0.5
+9433.T|KDDI Corporation|Communication Services|Telecom|17|36|13|3.5|0.3
+7267.T|Honda Motor Co., Ltd.|Consumer Discretionary|Auto Manufacturers|10|45|8|4.0|0.8
+6954.T|FANUC Corporation|Industrials|Industrial Robots|33|32|30|1.5|1.2
+6367.T|Daikin Industries, Ltd.|Industrials|HVAC|113|33|24|1.5|1.0
+4519.T|Chugai Pharmaceutical Co., Ltd.|Healthcare|Pharmaceuticals|47|75|30|1.8|0.6
+2914.T|Japan Tobacco Inc.|Consumer Staples|Tobacco|30|55|15|4.0|0.4
+8031.T|Mitsui & Co., Ltd.|Industrials|Trading Company|25|70|12|3.0|0.8

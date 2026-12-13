@@ -25,6 +25,22 @@ First build takes 1-3 minutes (it downloads and compiles dependencies). After th
 - **Paper trading** with $100,000: market, limit and stop orders; long and short; positions, P&L,
   equity curve, allocation, trade history. Saved to `data/account.json`.
 
+## v2 features
+
+- **Sim controls:** pause, 1x / 5x / 25x time-lapse (header buttons).
+- **Bracket orders:** attach take-profit + stop-loss to any Buy/Short; they work as OCO (one fills, the other cancels).
+- **Price alerts:** per stock, with a notification when the price crosses.
+- **Charts:** Bollinger bands, RSI and MACD panels, SMA overlays, crosshair read-outs.
+- **Portfolio analytics:** max drawdown, win rate, profit factor, exposure, CSV export of trades.
+- **Market mood** gauge, heatmap sized by cap or dollar volume, click a sector to open it in the screener.
+- **Shortcuts:** `/` search, `1 2 3` views, `B S H C` side in a stock, `Ctrl+Enter` submit, `?` help.
+- **Effects button (sparkle icon):** High / Low / Off for slower PCs.
+
+## Windows note
+
+Rust on Windows needs the Microsoft C++ Build Tools ("Desktop development with C++") once, from
+https://visualstudio.microsoft.com/visual-cpp-build-tools/ .
+
 ## The full NYSE list
 
 The app ships with ~345 major NYSE companies built in (curated names, sectors, approximate
@@ -53,3 +69,44 @@ are approximate reference values, NOT live quotes. Do not use for real trading d
 Example: `PORT=3000 SIM_DAY_SECS=300 cargo run --release`
 
 Shortcuts: `/` search, `Esc` close panels.
+
+
+## v3: live quotes, new design, new tools
+
+* **Two themes** - "Paper" (ivory, Euro-blue ink, brass; default) and "Amber" (dark terminal). Switch with the ◐ button or open `/?theme=amber`.
+* **Optional live quotes** - click *LIVE OFF* in the top bar and paste a free Finnhub API key (finnhub.io/register), or set `FINNHUB_API_KEY`. The key is saved only in `data/settings.json` and sent only to Finnhub. Free tier = 60 calls/min, so your positions, watchlist and open stock refresh about every 20 s and all companies cycle through in a few minutes. Live stocks stop their random walk; chart history stays simulated (rescaled to the real previous close), volume and the order book stay estimated. Badges show LIVE / LAST CLOSE / SIM. Use 1x speed. Outside market hours quotes are the last close.
+* **Compare chart** (stock panel): overlay up to 3 symbols and the index, rebased to 100.
+* **Time & sales** prints in the stock panel (simulated).
+* **Screener quick filters**: near 52-week high, yield > 3%, P/E < 15, movers, mega caps, low beta.
+* **Command-line orders** in search (`/`): `b 100 jpm`, `s 50 xom`, `short 20 tsla`, `cover 20 tsla`, `b 100 jpm @295` (limit), `alert jpm 300`.
+
+`LIVE_BASE` can point the live module at another Finnhub-compatible server (used for testing).
+
+## v3.1: more exchanges
+
+Besides the NYSE, the terminal now carries Nasdaq (incl. NVIDIA, Apple, Microsoft...), NYSE American, London (LSE), Johannesburg (JSE), Zimbabwe (ZSE), Toronto (TSX), Frankfurt (XETRA), Paris (EURONEXT), Tokyo (TSE), Hong Kong (HKEX), Shanghai/Shenzhen, India (NSE) and Sydney (ASX).
+
+* US exchanges: the full Nasdaq and NYSE American listings are downloaded on first start (cached for 7 days, like the NYSE one). Companies outside the curated lists get a synthetic profile flagged SIM.
+* Other exchanges: hand-written lists of roughly 15-35 large companies each in `data/exch/*.txt`. **Values are approximate reference figures, converted to US dollars at fixed rates, and will go stale. The Zimbabwe file is the least reliable (tickers, prices and market caps are rough placeholders).** Edit those files freely; the format is `symbol|name|sector|industry|price_usd|mcap_usd_bn|pe|yield|beta`.
+* Everything trades in USD and runs on one shared simulated clock; the index is now a single global cap-weighted composite.
+* Live quotes (Finnhub free tier) apply to US-listed stocks only.
+* The Screener has an Exchange filter and the heatmap an exchange dropdown.
+
+## Desktop app (Tauri)
+
+`src-tauri/` wraps the terminal in a native Windows window (WebView2). The market server runs inside the app, so there is no browser tab and no separate command to start.
+
+Requirements (Windows): the Visual Studio C++ Build Tools you already have, plus Microsoft Edge WebView2 (already on Windows 11 and recent Windows 10).
+
+Run it:
+
+    cd src-tauri
+    cargo run --release
+
+Build an installer (.exe / .msi):
+
+    cargo install tauri-cli --version "^2" --locked
+    cd src-tauri
+    cargo tauri build
+
+The installer lands in `src-tauri\target\release\bundle\`. In the desktop app your account and settings are stored in `%APPDATA%\dev.mufaro.nyseterminal`, not in the project folder. The normal browser version (`cargo run --release` in the project root) still works as before.

@@ -1,0 +1,25 @@
+# symbol|name|sector|industry|price_usd|mcap_usd_bn|pe|div_yield_pct|beta  (approximate reference values converted to USD at fixed rates; edit freely)
+NPN.JO|Naspers Limited|Consumer Discretionary|Internet Holding|285|70|15|0.4|1.0
+PRX.JO|Prosus N.V.|Consumer Discretionary|Internet Holding|55|110|8|0.2|1.1
+SOL.JO|Sasol Limited|Energy|Energy & Chemicals|5.1|3.3|0|0|1.5
+SBK.JO|Standard Bank Group Limited|Financials|Banks|14|23|10|5.5|0.9
+FSR.JO|FirstRand Limited|Financials|Banks|4.6|26|12|4.0|1.0
+ABG.JO|Absa Group Limited|Financials|Banks|10.9|9|8|6.0|1.1
+NED.JO|Nedbank Group Limited|Financials|Banks|16.6|8|9|5.8|1.0
+CPI.JO|Capitec Bank Holdings Limited|Financials|Banks|195|23|25|1.5|0.8
+MTN.JO|MTN Group Limited|Communication Services|Telecom|7.4|13|10|3.5|1.1
+VOD.JO|Vodacom Group Limited|Communication Services|Telecom|8.0|15|12|6.0|0.6
+GFI.JO|Gold Fields Limited|Materials|Gold Mining|25.7|23|9|1.5|1.2
+ANG.JO|AngloGold Ashanti plc|Materials|Gold Mining|46|23|12|1.0|1.2
+IMP.JO|Impala Platinum Holdings Limited|Materials|Platinum Mining|11|9|0|0|1.5
+SSW.JO|Sibanye Stillwater Limited|Materials|Mining|2.9|2.6|0|0|1.7
+AMS.JO|Anglo American Platinum Limited|Materials|Platinum Mining|37|10|0|1.0|1.4
+DSY.JO|Discovery Limited|Financials|Insurance|12.6|8.5|14|2.0|0.9
+SLM.JO|Sanlam Limited|Financials|Insurance|5.4|12|12|4.5|0.9
+SHP.JO|Shoprite Holdings Limited|Consumer Staples|Grocery|16.6|9.6|22|2.8|0.6
+BID.JO|Bid Corporation Limited|Consumer Staples|Food Distribution|25|8.5|20|2.5|0.8
+TBS.JO|Tiger Brands Limited|Consumer Staples|Packaged Foods|16|3|13|3.5|0.5
+REM.JO|Remgro Limited|Industrials|Holding Company|9.1|5|12|3.0|0.8
+GRT.JO|Growthpoint Properties Limited|Real Estate|REIT|0.8|2.8|8|9.0|0.9
+MNP.JO|Mondi plc|Materials|Paper & Packaging|14.3|6.5|15|4.5|1.0
+CFR.JO|Compagnie Financiere Richemont SA|Consumer Discretionary|Luxury Goods|177|100|25|1.8|1.0

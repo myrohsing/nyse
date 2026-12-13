@@ -1,0 +1,21 @@
+# NOTE: Zimbabwe Stock Exchange data is very approximate. Tickers, prices (USD equivalent) and market caps are rough placeholders - edit this file with real figures.
+DLTA.ZW|Delta Corporation Limited|Consumer Staples|Beverages|0.75|620|10|3.0|0.7
+ECO.ZW|Econet Wireless Zimbabwe Limited|Communication Services|Telecom|0.12|340|9|2.0|0.9
+INN.ZW|Innscor Africa Limited|Consumer Staples|Food & Consumer Goods|0.55|580|9|2.0|0.8
+CBZ.ZW|CBZ Holdings Limited|Financials|Banks|0.30|190|6|3.0|0.9
+FBC.ZW|FBC Holdings Limited|Financials|Banks|0.22|140|6|2.5|0.9
+ZBFH.ZW|ZB Financial Holdings Limited|Financials|Banks|0.20|110|6|2.0|1.0
+NMB.ZW|NMB Bank Limited|Financials|Banks|0.05|60|7|1.5|1.0
+OMU.ZW|Old Mutual Limited (ZSE)|Financials|Insurance|0.60|2400|8|3.0|0.9
+SEED.ZW|Seed Co Limited|Consumer Staples|Agriculture|0.40|90|9|1.5|0.8
+PHL.ZW|Padenga Holdings Limited|Consumer Staples|Aquaculture|0.18|75|7|2.0|0.8
+NTFD.ZW|National Foods Holdings Limited|Consumer Staples|Packaged Foods|0.45|120|10|2.0|0.7
+HIPO.ZW|Hippo Valley Estates Limited|Consumer Staples|Sugar|0.35|110|8|2.0|0.8
+DZL.ZW|Dairibord Holdings Limited|Consumer Staples|Dairy|0.12|55|8|1.5|0.8
+BAT.ZW|British American Tobacco Zimbabwe Limited|Consumer Staples|Tobacco|5.0|105|10|6.0|0.5
+AXIA.ZW|Axia Corporation Limited|Consumer Discretionary|Distribution|0.11|65|8|1.5|1.0
+MEIK.ZW|Meikles Limited|Consumer Discretionary|Hospitality & Retail|0.17|60|9|1.0|1.0
+AFSUN.ZW|African Sun Limited|Consumer Discretionary|Hotels|0.03|40|8|0|1.1
+TANG.ZW|Tanganda Tea Company Limited|Consumer Staples|Agriculture|0.07|35|8|1.0|0.9
+ZIMP.ZW|Zimplow Holdings Limited|Industrials|Agricultural Equipment|0.09|30|8|1.0|1.0
+CAFCA.ZW|CAFCA Limited|Industrials|Electrical Cables|0.45|45|9|2.0|0.9

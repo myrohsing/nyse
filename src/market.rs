@@ -33,6 +33,7 @@ pub struct SeedRow {
     pub pe: f64,
     pub dy: f64,
     pub beta: f64,
+    pub exch: String,
     /// true when the profile (price, cap, ratios) was synthesised because only
     /// the listing (symbol + name) is known.
     pub simulated: bool,
@@ -64,10 +65,13 @@ pub struct Stock {
     pub daily_vol: f64,
     pub avg_vol: f64,
     pub simulated: bool,
+    pub exch: String,
     pub candles: Vec<Candle>,
     pub ticks: Vec<f32>,
     pub hi52: f64,
     pub lo52: f64,
+    /// unix time of the last real quote applied (0 = purely simulated)
+    pub live_ts: i64,
 }
 
 impl Stock {
@@ -129,7 +133,7 @@ fn ts_of(d: NaiveDate) -> i64 {
     d.and_hms_opt(0, 0, 0).unwrap().and_utc().timestamp()
 }
 
-pub fn parse_seed(text: &str) -> Vec<SeedRow> {
+pub fn parse_seed(text: &str, exch: &str) -> Vec<SeedRow> {
     text.lines()
         .filter_map(|l| {
             let l = l.trim();
@@ -150,6 +154,7 @@ pub fn parse_seed(text: &str) -> Vec<SeedRow> {
                 pe: f[6].trim().parse().ok()?,
                 dy: f[7].trim().parse().ok()?,
                 beta: f[8].trim().parse().ok()?,
+                exch: exch.to_string(),
                 simulated: false,
             })
         })
@@ -280,9 +285,11 @@ impl Market {
             daily_vol: vol,
             avg_vol,
             simulated: s.simulated,
+            exch: s.exch.clone(),
             candles,
             ticks,
             hi52,
+            live_ts: 0,
             lo52,
         };
         self.index.insert(st.symbol.clone(), self.stocks.len());
@@ -357,7 +364,7 @@ impl Market {
         self.day_ts.push(ts);
         for st in self.stocks.iter_mut() {
             let close = st.price;
-            let gap = 1.0 + 0.25 * st.daily_vol * gauss(&mut self.rng);
+            let gap = if st.live_ts > 0 { 1.0 } else { 1.0 + 0.25 * st.daily_vol * gauss(&mut self.rng) };
             let open = (close * gap).max(0.5);
             st.prev_close = close;
             st.price = open;
@@ -424,6 +431,9 @@ impl Market {
                 7 => ("buyback", format!("{} announces expanded share buyback programme", short), mag(&mut self.rng, 0.8, 2.8)),
                 _ => ("guidance", format!("{} warns on margins as input costs climb", short), -mag(&mut self.rng, 1.5, 5.5)),
             };
+            if self.stocks[i].live_ts > 0 {
+                return None;
+            }
             let st = &mut self.stocks[i];
             st.price = (st.price * (1.0 + pct)).max(0.5);
             let av = st.avg_vol;
@@ -439,7 +449,7 @@ impl Market {
             } else {
                 format!("{} stocks sell off on rate worries", sec)
             };
-            for st in self.stocks.iter_mut().filter(|s| s.sector_idx == si) {
+            for st in self.stocks.iter_mut().filter(|s| s.sector_idx == si && s.live_ts == 0) {
                 st.price = (st.price * (1.0 + pct * st.beta.max(0.3))).max(0.5);
             }
             Some(NewsItem { id, ts: now, symbol: None, sector: Some(sec), headline, impact: pct * 100.0, kind: "sector".into() })
@@ -454,11 +464,42 @@ impl Market {
             ];
             let (h, base) = opts[self.rng.gen_range(0..opts.len())];
             let pct = base * self.rng.gen_range(0.6..1.4) / 100.0;
-            for st in self.stocks.iter_mut() {
+            for st in self.stocks.iter_mut().filter(|s| s.live_ts == 0) {
                 st.price = (st.price * (1.0 + pct * st.beta)).max(0.5);
             }
             Some(NewsItem { id, ts: now, symbol: None, sector: None, headline: h.to_string(), impact: pct * 100.0, kind: "macro".into() })
         }
+    }
+
+    /// Apply a real quote. History stays synthetic but is rescaled once so it
+    /// joins up with the real previous close.
+    pub fn apply_quote(&mut self, sym: &str, c: f64, pc: f64, o: f64, h: f64, l: f64, ts: i64) -> bool {
+        let Some(&i) = self.index.get(sym) else { return false };
+        let st = &mut self.stocks[i];
+        let n = st.candles.len();
+        if st.live_ts == 0 && n >= 2 {
+            let base = st.candles[n - 2].c;
+            if base > 0.0 {
+                let f = pc / base;
+                for cd in st.candles[..n - 1].iter_mut() {
+                    cd.o *= f; cd.h *= f; cd.l *= f; cd.c *= f;
+                }
+                st.hi52 *= f;
+                st.lo52 *= f;
+            }
+        }
+        st.live_ts = ts;
+        st.price = c;
+        st.prev_close = pc;
+        let d = st.candles.last_mut().unwrap();
+        let op = if o > 0.0 { o } else { c };
+        d.o = op;
+        d.h = if h > 0.0 { h.max(c) } else { c.max(op) };
+        d.l = if l > 0.0 { l.min(c) } else { c.min(op) };
+        d.c = c;
+        if c > st.hi52 { st.hi52 = c; }
+        if c < st.lo52 { st.lo52 = c; }
+        true
     }
 
     /// Advance the market by one tick. Returns any freshly generated headlines.
@@ -490,6 +531,10 @@ impl Market {
             .collect();
 
         for st in self.stocks.iter_mut() {
+            if st.live_ts > 0 {
+                st.ticks.push(st.price as f32);
+                continue;
+            }
             let z = gauss(&mut self.rng);
             let r = st.beta * mkt + sec_r[st.sector_idx] + st.daily_vol * 0.8 / sqt * z;
             st.price = (st.price * (1.0 + r)).max(0.5);

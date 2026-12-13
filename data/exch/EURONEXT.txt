@@ -1,0 +1,27 @@
+# symbol|name|sector|industry|price_usd|mcap_usd_bn|pe|div_yield_pct|beta  (approximate reference values converted to USD at fixed rates; edit freely)
+MC.PA|LVMH Moet Hennessy Louis Vuitton SE|Consumer Discretionary|Luxury Goods|700|350|24|2.0|1.1
+RMS.PA|Hermes International SCA|Consumer Discretionary|Luxury Goods|2670|280|50|0.7|0.9
+OR.PA|L'Oreal S.A.|Consumer Staples|Cosmetics|430|230|32|1.8|0.8
+TTE.PA|TotalEnergies SE|Energy|Oil Majors|64|140|10|5.5|0.8
+SAN.PA|Sanofi|Healthcare|Pharmaceuticals|99|120|14|4.0|0.5
+AIR.PA|Airbus SE|Industrials|Aerospace & Defense|226|178|30|1.5|1.2
+BNP.PA|BNP Paribas SA|Financials|Banks|90|100|8|6.0|1.2
+SU.PA|Schneider Electric SE|Industrials|Electrical Equipment|273|157|28|1.8|1.1
+AI.PA|Air Liquide SA|Materials|Industrial Gases|203|105|28|1.8|0.7
+CS.PA|AXA SA|Financials|Insurance|44|97|10|5.8|1.0
+EL.PA|EssilorLuxottica SA|Healthcare|Eyewear|313|145|35|1.5|0.9
+SAF.PA|Safran SA|Industrials|Aerospace & Defense|348|150|35|1.0|1.2
+KER.PA|Kering SA|Consumer Discretionary|Luxury Goods|313|38|0|3.5|1.2
+DG.PA|VINCI SA|Industrials|Construction|139|90|13|4.0|0.9
+CAP.PA|Capgemini SE|Technology|IT Services|151|26|13|2.0|1.1
+DSY.PA|Dassault Systemes SE|Technology|Software|32|43|30|0.6|1.0
+RI.PA|Pernod Ricard SA|Consumer Staples|Spirits|104|26|18|4.0|0.8
+ACA.PA|Credit Agricole SA|Financials|Banks|18.5|55|8|6.0|1.2
+GLE.PA|Societe Generale SA|Financials|Banks|64|53|8|4.5|1.4
+ORA.PA|Orange SA|Communication Services|Telecom|15|40|11|6.0|0.6
+BN.PA|Danone SA|Consumer Staples|Packaged Foods|87|57|22|3.5|0.5
+ENGI.PA|Engie SA|Utilities|Electric Utilities|24|58|10|6.0|0.7
+STLAP.PA|Stellantis N.V.|Consumer Discretionary|Auto Manufacturers|10.5|30|4|8.0|1.4
+HO.PA|Thales SA|Industrials|Aerospace & Defense|290|60|25|1.5|0.9
+LR.PA|Legrand SA|Industrials|Electrical Equipment|145|38|24|1.8|1.1
+VIE.PA|Veolia Environnement SA|Utilities|Water & Waste|34|24|17|4.0|0.9

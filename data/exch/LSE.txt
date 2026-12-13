@@ -1,0 +1,35 @@
+# symbol|name|sector|industry|price_usd|mcap_usd_bn|pe|div_yield_pct|beta  (approximate reference values converted to USD at fixed rates; edit freely)
+SHEL.L|Shell plc|Energy|Oil Majors|36|215|15|3.9|0.7
+AZN.L|AstraZeneca PLC|Healthcare|Pharmaceuticals|170|265|30|2.0|0.5
+HSBA.L|HSBC Holdings plc|Financials|Banks|14|240|10|4.5|0.9
+ULVR.L|Unilever PLC|Consumer Staples|Household Products|60|150|20|3.2|0.5
+BP.L|BP p.l.c.|Energy|Oil Majors|5.6|85|25|5.5|0.9
+GSK.L|GSK plc|Healthcare|Pharmaceuticals|22|90|12|3.7|0.5
+RIO.L|Rio Tinto plc|Materials|Mining|66|110|10|6.0|0.9
+DGE.L|Diageo plc|Consumer Staples|Beverages|24|55|15|5.0|0.7
+BATS.L|British American Tobacco p.l.c.|Consumer Staples|Tobacco|52|115|11|6.0|0.4
+REL.L|RELX PLC|Industrials|Information Services|42|78|28|1.9|0.7
+LSEG.L|London Stock Exchange Group plc|Financials|Exchanges|110|58|25|1.4|0.9
+BARC.L|Barclays PLC|Financials|Banks|5.2|75|9|2.6|1.2
+LLOY.L|Lloyds Banking Group plc|Financials|Banks|1.2|72|12|3.5|1.2
+NWG.L|NatWest Group plc|Financials|Banks|7.2|58|9|3.5|1.2
+VOD.L|Vodafone Group Plc|Communication Services|Telecom|1.2|30|20|4.5|0.7
+RR.L|Rolls-Royce Holdings plc|Industrials|Aerospace & Defense|14.5|122|30|0.5|1.5
+BA.L|BAE Systems plc|Industrials|Aerospace & Defense|25|75|25|1.8|0.6
+NG.L|National Grid plc|Utilities|Electric Utilities|14.5|71|18|4.5|0.5
+TSCO.L|Tesco PLC|Consumer Staples|Grocery|5.9|38|14|3.3|0.5
+CPG.L|Compass Group PLC|Consumer Discretionary|Catering|31|53|25|1.9|0.8
+AAL.L|Anglo American plc|Materials|Mining|33|35|0|1.8|1.3
+GLEN.L|Glencore plc|Materials|Mining|4.7|57|0|2.5|1.2
+LGEN.L|Legal & General Group Plc|Financials|Insurance|3.1|18|12|8.5|0.9
+PRU.L|Prudential plc|Financials|Insurance|14|38|15|1.8|1.1
+EXPN.L|Experian plc|Industrials|Information Services|45|42|30|1.7|1.0
+IMB.L|Imperial Brands PLC|Consumer Staples|Tobacco|39|33|9|5.0|0.5
+SSE.L|SSE plc|Utilities|Electric Utilities|25|27|14|3.7|0.6
+ABF.L|Associated British Foods plc|Consumer Staples|Packaged Foods|24|17|12|2.5|0.8
+BT-A.L|BT Group plc|Communication Services|Telecom|2.5|25|12|4.0|1.0
+NXT.L|Next plc|Consumer Discretionary|Apparel Retail|156|19|16|2.1|1.0
+STAN.L|Standard Chartered PLC|Financials|Banks|19.5|47|10|2.2|1.1
+RKT.L|Reckitt Benckiser Group plc|Consumer Staples|Household Products|68|47|20|3.5|0.5
+HLN.L|Haleon plc|Consumer Staples|Consumer Health|4.8|43|22|1.7|0.5
+SGE.L|The Sage Group plc|Technology|Software|16|16|30|2.0|0.9

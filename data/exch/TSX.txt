@@ -1,0 +1,29 @@
+# symbol|name|sector|industry|price_usd|mcap_usd_bn|pe|div_yield_pct|beta  (approximate reference values converted to USD at fixed rates; edit freely)
+RY.TO|Royal Bank of Canada|Financials|Banks|135|185|14|3.0|0.8
+TD.TO|The Toronto-Dominion Bank|Financials|Banks|80|140|11|4.0|0.8
+ENB.TO|Enbridge Inc.|Energy|Pipelines|47|102|20|5.8|0.8
+CNQ.TO|Canadian Natural Resources Limited|Energy|Oil & Gas|30|63|11|5.0|1.2
+CP.TO|Canadian Pacific Kansas City Limited|Industrials|Railroads|76|70|25|0.7|1.0
+CNR.TO|Canadian National Railway Company|Industrials|Railroads|94|58|19|2.5|0.9
+BMO.TO|Bank of Montreal|Financials|Banks|130|93|14|3.9|1.1
+BNS.TO|The Bank of Nova Scotia|Financials|Banks|61|76|13|5.0|1.1
+CM.TO|Canadian Imperial Bank of Commerce|Financials|Banks|76|70|13|4.0|1.1
+BN.TO|Brookfield Corporation|Financials|Asset Management|65|105|35|0.5|1.4
+ABX.TO|Barrick Mining Corporation|Materials|Gold Mining|32|55|15|1.5|1.2
+AEM.TO|Agnico Eagle Mines Limited|Materials|Gold Mining|165|83|22|1.0|1.1
+NTR.TO|Nutrien Ltd.|Materials|Fertilizers|58|28|20|3.5|1.0
+SU.TO|Suncor Energy Inc.|Energy|Oil & Gas|42|52|11|4.0|1.1
+TRP.TO|TC Energy Corporation|Energy|Pipelines|51|53|18|4.5|0.8
+MFC.TO|Manulife Financial Corporation|Financials|Insurance|31|53|14|3.8|1.0
+SLF.TO|Sun Life Financial Inc.|Financials|Insurance|58|33|15|4.0|0.9
+T.TO|TELUS Corporation|Communication Services|Telecom|16|24|25|7.0|0.7
+BCE.TO|BCE Inc.|Communication Services|Telecom|22|20|0|8.0|0.6
+ATD.TO|Alimentation Couche-Tard Inc.|Consumer Staples|Convenience Stores|54|52|18|1.0|0.7
+L.TO|Loblaw Companies Limited|Consumer Staples|Grocery|38|47|22|1.0|0.4
+WCN.TO|Waste Connections, Inc.|Industrials|Waste Management|175|45|50|0.7|0.7
+FNV.TO|Franco-Nevada Corporation|Materials|Gold Royalties|210|40|45|0.7|0.8
+IMO.TO|Imperial Oil Limited|Energy|Oil & Gas|83|42|12|2.3|1.0
+TECK-B.TO|Teck Resources Limited|Materials|Mining|40|20|20|0.8|1.5
+CSU.TO|Constellation Software Inc.|Technology|Software|2500|53|40|0.2|0.9
+GIB-A.TO|CGI Inc.|Technology|IT Services|97|23|17|0|0.7
+FTS.TO|Fortis Inc.|Utilities|Electric Utilities|49|25|20|3.8|0.4

@@ -1,0 +1,19 @@
+# symbol|name|sector|industry|price_usd|mcap_usd_bn|pe|div_yield_pct|beta  (approximate reference values converted to USD at fixed rates; edit freely)
+0700.HK|Tencent Holdings Limited|Communication Services|Internet & Gaming|77|700|22|0.8|0.8
+9988.HK|Alibaba Group Holding Limited|Consumer Discretionary|E-commerce|19|360|16|1.0|0.9
+1299.HK|AIA Group Limited|Financials|Insurance|9.6|115|15|2.0|0.9
+0939.HK|China Construction Bank Corporation|Financials|Banks|0.96|240|5|6.0|0.5
+1398.HK|Industrial and Commercial Bank of China Limited|Financials|Banks|0.7|250|5|6.0|0.5
+3690.HK|Meituan|Consumer Discretionary|Food Delivery|12.8|78|25|0|1.2
+1810.HK|Xiaomi Corporation|Technology|Consumer Electronics|5.1|130|25|0|1.4
+0388.HK|Hong Kong Exchanges and Clearing Limited|Financials|Exchanges|51|65|30|2.8|0.9
+0941.HK|China Mobile Limited|Communication Services|Telecom|10.9|230|11|6.0|0.4
+0857.HK|PetroChina Company Limited|Energy|Oil & Gas|0.9|190|8|6.0|0.7
+0883.HK|CNOOC Limited|Energy|Oil & Gas|2.6|115|7|7.0|0.8
+1211.HK|BYD Company Limited|Consumer Discretionary|Auto Manufacturers|12.8|110|20|1.0|1.4
+2318.HK|Ping An Insurance (Group) Company of China, Ltd.|Financials|Insurance|7|130|8|4.5|0.9
+9618.HK|JD.com, Inc.|Consumer Discretionary|E-commerce|15.4|50|8|2.0|0.9
+9888.HK|Baidu, Inc.|Communication Services|Internet|15|40|12|0|0.9
+0001.HK|CK Hutchison Holdings Limited|Industrials|Conglomerates|5.8|22|10|5.0|0.8
+0016.HK|Sun Hung Kai Properties Limited|Real Estate|Property Development|12.8|37|14|5.5|0.7
+2020.HK|ANTA Sports Products Limited|Consumer Discretionary|Apparel|10.9|31|15|2.5|0.9

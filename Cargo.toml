@@ -4,6 +4,14 @@ version = "0.1.0"
 edition = "2021"
 description = "A visually rich NYSE market simulator and paper-trading terminal written in Rust"
 
+[lib]
+name = "nyse_terminal"
+path = "src/lib.rs"
+
+[[bin]]
+name = "nyse-terminal"
+path = "src/main.rs"
+
 [dependencies]
 axum = { version = "0.7", features = ["ws"] }
 tokio = { version = "1", features = ["full"] }

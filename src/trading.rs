@@ -42,6 +42,12 @@ pub struct Order {
     pub created: i64,
     pub fill_price: Option<f64>,
     pub note: String,
+    #[serde(default)]
+    pub group: Option<u64>,
+    #[serde(default)]
+    pub tp: Option<f64>,
+    #[serde(default)]
+    pub sl: Option<f64>,
 }
 
 #[derive(Serialize, Deserialize, Clone)]
@@ -56,6 +62,15 @@ pub struct Fill {
     pub realized: f64,
 }
 
+#[derive(Serialize, Deserialize, Clone)]
+pub struct Alert {
+    pub id: u64,
+    pub symbol: String,
+    pub above: bool,
+    pub price: f64,
+    pub created: i64,
+}
+
 #[derive(Deserialize)]
 pub struct OrderReq {
     pub symbol: String,
@@ -65,6 +80,10 @@ pub struct OrderReq {
     pub qty: i64,
     pub limit: Option<f64>,
     pub stop: Option<f64>,
+    #[serde(default)]
+    pub take_profit: Option<f64>,
+    #[serde(default)]
+    pub stop_loss: Option<f64>,
 }
 
 #[derive(Serialize, Deserialize, Clone)]
@@ -78,6 +97,8 @@ pub struct Account {
     pub realized: f64,
     pub next_id: u64,
     pub equity_curve: Vec<(i64, f64)>,
+    #[serde(default)]
+    pub alerts: Vec<Alert>,
 }
 
 impl Account {
@@ -92,6 +113,7 @@ impl Account {
             realized: 0.0,
             next_id: 1,
             equity_curve: vec![],
+            alerts: vec![],
         }
     }
 
@@ -255,6 +277,28 @@ impl Account {
             OType::Stop if r.stop.map_or(true, |l| !(l > 0.0)) => return Err("Stop price required".into()),
             _ => {}
         }
+        if r.take_profit.is_some() || r.stop_loss.is_some() {
+            if !matches!(r.side, Side::Buy | Side::Short) {
+                return Err("Take-profit / stop-loss only apply to Buy and Short orders".into());
+            }
+            let i = m.index[&sym];
+            let refp = match r.otype {
+                OType::Limit => r.limit.unwrap_or(m.stocks[i].price),
+                OType::Stop => r.stop.unwrap_or(m.stocks[i].price),
+                OType::Market => m.stocks[i].price,
+            };
+            let long = r.side == Side::Buy;
+            if let Some(tp) = r.take_profit {
+                if !(tp > 0.0) || (long && tp <= refp) || (!long && tp >= refp) {
+                    return Err(format!("Take-profit must be {} the entry price", if long { "above" } else { "below" }));
+                }
+            }
+            if let Some(sl) = r.stop_loss {
+                if !(sl > 0.0) || (long && sl >= refp) || (!long && sl <= refp) {
+                    return Err(format!("Stop-loss must be {} the entry price", if long { "below" } else { "above" }));
+                }
+            }
+        }
         let mut o = Order {
             id: self.next_id,
             symbol: sym,
@@ -267,6 +311,9 @@ impl Account {
             created: chrono::Utc::now().timestamp(),
             fill_price: None,
             note: String::new(),
+            group: None,
+            tp: r.take_profit,
+            sl: r.stop_loss,
         };
         self.next_id += 1;
         if let Some(px) = Self::fill_price(m, &o) {
@@ -279,8 +326,74 @@ impl Account {
             }
         }
         self.orders.push(o.clone());
+        if o.status == "filled" {
+            self.attach_exits(&o);
+        }
         self.trim_orders();
         Ok(o)
+    }
+
+    fn attach_exits(&mut self, o: &Order) {
+        if o.tp.is_none() && o.sl.is_none() {
+            return;
+        }
+        let exit = if o.side == Side::Buy { Side::Sell } else { Side::Cover };
+        for (t, px) in [(OType::Limit, o.tp), (OType::Stop, o.sl)] {
+            if let Some(p) = px {
+                let id = self.next_id;
+                self.next_id += 1;
+                self.orders.push(Order {
+                    id,
+                    symbol: o.symbol.clone(),
+                    side: exit,
+                    otype: t,
+                    qty: o.qty,
+                    limit: if t == OType::Limit { Some(p) } else { None },
+                    stop: if t == OType::Stop { Some(p) } else { None },
+                    status: "open".into(),
+                    created: chrono::Utc::now().timestamp(),
+                    fill_price: None,
+                    note: "bracket".into(),
+                    group: Some(o.id),
+                    tp: None,
+                    sl: None,
+                });
+            }
+        }
+    }
+
+    fn cancel_group(&mut self, g: u64, except: u64, why: &str) {
+        for other in self.orders.iter_mut() {
+            if other.group == Some(g) && other.id != except && other.status == "open" {
+                other.status = "cancelled".into();
+                other.note = why.into();
+            }
+        }
+    }
+
+    pub fn add_alert(&mut self, m: &Market, sym: &str, price: f64) -> Result<Alert, String> {
+        let sym = sym.trim().to_uppercase();
+        let i = *m.index.get(&sym).ok_or_else(|| "Unknown symbol".to_string())?;
+        let cur = m.stocks[i].price;
+        if !(price > 0.0) {
+            return Err("Enter a valid alert price".into());
+        }
+        if (price / cur - 1.0).abs() < 1e-4 {
+            return Err("Alert price equals the current price".into());
+        }
+        if self.alerts.len() >= 100 {
+            return Err("Alert limit reached (100)".into());
+        }
+        let a = Alert { id: self.next_id, symbol: sym, above: price > cur, price, created: chrono::Utc::now().timestamp() };
+        self.next_id += 1;
+        self.alerts.push(a.clone());
+        Ok(a)
+    }
+
+    pub fn remove_alert(&mut self, id: u64) -> bool {
+        let n = self.alerts.len();
+        self.alerts.retain(|a| a.id != id);
+        self.alerts.len() != n
     }
 
     fn trim_orders(&mut self) {
@@ -329,6 +442,9 @@ impl Account {
             .map(|(i, _)| i)
             .collect();
         for i in open {
+            if self.orders[i].status != "open" {
+                continue;
+            }
             let o = self.orders[i].clone();
             if let Some(px) = Self::fill_price(m, &o) {
                 match self.execute(m, &o, px) {
@@ -336,15 +452,33 @@ impl Account {
                         self.orders[i].status = "filled".into();
                         self.orders[i].fill_price = Some(px);
                         notes.push(json!({"ok": true, "symbol": f.symbol, "side": f.side, "qty": f.qty, "price": f.price, "type": o.otype}));
+                        if let Some(g) = o.group {
+                            self.cancel_group(g, o.id, "OCO");
+                        }
+                        self.attach_exits(&o);
                     }
                     Err(e) => {
                         self.orders[i].status = "rejected".into();
                         self.orders[i].note = e.clone();
                         notes.push(json!({"ok": false, "symbol": o.symbol, "msg": e}));
+                        if let Some(g) = o.group {
+                            self.cancel_group(g, o.id, "OCO");
+                        }
                     }
                 }
             }
         }
+        let mut hit = Vec::new();
+        self.alerts.retain(|a| {
+            let Some(&i) = m.index.get(&a.symbol) else { return true };
+            let p = m.stocks[i].price;
+            let trig = if a.above { p >= a.price } else { p <= a.price };
+            if trig {
+                hit.push(json!({"alert": true, "symbol": a.symbol, "price": a.price, "above": a.above, "last": p}));
+            }
+            !trig
+        });
+        notes.extend(hit);
         notes
     }
 
@@ -390,6 +524,7 @@ impl Account {
             "orders": self.orders.iter().rev().take(60).collect::<Vec<_>>(),
             "fills": self.fills.iter().rev().take(100).collect::<Vec<_>>(),
             "watchlist": self.watchlist,
+            "alerts": self.alerts,
             "curve": self.equity_curve,
         })
     }

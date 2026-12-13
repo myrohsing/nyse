@@ -1,0 +1,15 @@
+# symbol|name|sector|industry|price_usd|mcap_usd_bn|pe|div_yield_pct|beta  (approximate reference values converted to USD at fixed rates; edit freely)
+600519.SS|Kweichow Moutai Co., Ltd.|Consumer Staples|Spirits|204|255|20|3.0|0.7
+300750.SZ|Contemporary Amperex Technology Co., Limited|Industrials|Batteries|48|200|22|1.2|1.2
+600036.SS|China Merchants Bank Co., Ltd.|Financials|Banks|6.3|130|6|5.0|0.7
+000858.SZ|Wuliangye Yibin Co., Ltd.|Consumer Staples|Spirits|18|70|14|4.5|0.8
+601899.SS|Zijin Mining Group Company Limited|Materials|Gold & Copper Mining|3.5|90|16|1.5|1.1
+600900.SS|China Yangtze Power Co., Ltd.|Utilities|Hydroelectric|3.9|95|20|3.5|0.4
+601012.SS|LONGi Green Energy Technology Co., Ltd.|Technology|Solar|2.5|19|0|1.0|1.3
+600276.SS|Jiangsu Hengrui Pharmaceuticals Co., Ltd.|Healthcare|Pharmaceuticals|8.5|55|50|0.5|0.9
+000333.SZ|Midea Group Co., Ltd.|Consumer Discretionary|Appliances|11|80|13|4.0|0.9
+601888.SS|China Tourism Group Duty Free Corporation Limited|Consumer Discretionary|Travel Retail|9.9|20|30|1.5|1.2
+600030.SS|CITIC Securities Company Limited|Financials|Brokerage|3.9|58|15|3.0|1.2
+002415.SZ|Hangzhou Hikvision Digital Technology Co., Ltd.|Technology|Surveillance|4.6|43|18|3.0|1.0
+601166.SS|Industrial Bank Co., Ltd.|Financials|Banks|2.8|58|5|5.5|0.7
+600887.SS|Inner Mongolia Yili Industrial Group Co., Ltd.|Consumer Staples|Dairy|4.1|26|16|5.0|0.6

@@ -341,10 +341,10 @@ select.inp{cursor:pointer}
 <header class="mast">
   <div class="dateline"><span>Simulated exchange · paper trading</span><span class="sp"></span>
     <div class="clock"><div class="t"><span id="tDate">—</span><b id="tTime">—</b></div><div class="bar"><i id="tBar" style="width:0"></i></div></div><i id="conn" title="Live feed"></i></div>
-  <div class="title"><div class="brand"><canvas class="logo" id="logoC" width="124" height="124"></canvas><div class="wm"><b>NYSE Terminal</b><span class="rule"></span><span class="tag">Markets · Screener · Portfolio</span></div></div></div>
+  <div class="title"><div class="brand"><canvas class="logo" id="logoC" width="124" height="124"></canvas><div class="wm"><b>NYSE Terminal</b><span class="rule"></span><span class="tag">Markets · Screener · Portfolio · AI Lab</span></div></div></div>
 </header>
 <div class="navrow"><div class="navin">
-  <nav id="nav"><button data-v="markets" class="on">Markets</button><button data-v="screener">Screener</button><button data-v="portfolio">Portfolio</button></nav>
+  <nav id="nav"><button data-v="markets" class="on">Markets</button><button data-v="screener">Screener</button><button data-v="portfolio">Portfolio</button><button data-v="ai">AI Lab</button></nav>
   <div class="sp"></div>
   <div class="idxmini"><div><div class="l">Global-SIM Composite</div><div style="display:flex;gap:10px;align-items:baseline"><span class="v" id="tIdx">—</span><span class="c" id="tChg"></span></div></div><canvas id="tSpark" width="120" height="34" style="width:120px;height:34px"></canvas></div>
   <div class="tools" style="padding:5px 0">
@@ -421,13 +421,34 @@ select.inp{cursor:pointer}
     <div class="card c6"><h3>Trade history</h3><div id="filTbl" style="max-height:340px;overflow:auto"></div></div>
   </div>
 </section>
+<section id="v-ai" hidden>
+  <div class="grid">
+    <div class="card c12"><h3>AI Lab <span style="color:var(--dim)">train and test a price-direction model</span></h3>
+      <p style="max-width:980px;color:var(--mut)">Each model learns from 12 technical features (returns, volatility, RSI, MACD, moving-average distance, Bollinger position, volume) and predicts the chance that a stock is <b>higher after N trading days</b>. The data is split by date into 60% training, 20% validation and a final 20% test period that the model never sees while training, with a gap between the splits so no future information leaks in. Results below are measured on that test period only.</p>
+      <p class="note" style="margin-top:12px"><b>Be realistic.</b> By default this trains on the app's <b>simulated</b> history, which has no genuinely predictable pattern, so expect results close to a coin flip (AUC near 0.50). That is the correct answer, not a bug. To try real prices, put daily CSV files (Yahoo or Stooq format) in <span class="mono">data/history/</span> named by symbol, e.g. <span class="mono">AAPL.csv</span>, and choose "My CSV files". Even then, simple price-only models rarely beat the market after costs. Nothing here is investment advice.</p></div>
+    <div class="card c5"><h3>Train</h3>
+      <div class="fld"><label>Model</label><div class="seg" id="mlModel"><button data-m="logit">Logistic regression</button><button data-m="mlp" class="on">Neural network (16 hidden)</button></div></div>
+      <div class="fld"><label>Predict direction over</label><div class="seg" id="mlHor"><button data-h="1">1 day</button><button data-h="5" class="on">5 days</button><button data-h="10">10 days</button><button data-h="20">20 days</button></div></div>
+      <div class="fld"><label>Training data</label><div class="seg" id="mlSrc"><button data-s="sim" class="on">Simulated history</button><button data-s="csv">My CSV files</button></div></div>
+      <div class="two"><div class="fld"><label>Max epochs</label><input id="mlEp" type="number" min="5" max="200" value="40"></div><div class="fld"><label>Stocks (simulated)</label><input id="mlN" type="number" min="50" max="3000" value="600"></div></div>
+      <button class="go" id="mlTrain" style="margin-top:4px">Train model</button>
+      <div style="margin-top:12px;height:8px;border:1px solid var(--tx)"><i id="mlBar" style="display:block;height:100%;width:0;background:var(--acc);transition:width .3s"></i></div>
+      <div class="mono" id="mlMsg" style="margin-top:8px;font-size:12px;color:var(--mut)">Idle</div>
+      <div class="mono" id="mlSaved" style="margin-top:4px;font-size:12px;color:var(--mut)"></div></div>
+    <div class="card c7"><h3>Learning curve <span style="color:var(--dim)">log-loss, lower is better</span></h3><canvas id="mlLoss" style="width:100%;height:250px;display:block"></canvas><div class="legend" style="margin-top:6px"><span style="color:var(--acc)">— training</span><span style="color:var(--or,#c46a1c)">— validation</span><span>training stops when validation stops improving</span></div></div>
+    <div class="card c6"><h3>Test results <span style="color:var(--dim)">unseen period</span></h3><div id="mlRes"><div class="empty">Train a model to see results.</div></div></div>
+    <div class="card c6"><h3>Backtest <span style="color:var(--dim)">long the model's top 10%</span></h3><canvas id="mlEq" style="width:100%;height:230px;display:block"></canvas><div class="legend" style="margin-top:6px"><span id="mlEqA"></span><span id="mlEqB"></span></div><p style="font-size:12px;color:var(--mut);margin-top:6px">Rebalanced every N days on the test period, equal-weighted, before any costs or slippage.</p></div>
+    <div class="card c5"><h3>What drove the model <span style="color:var(--dim)">permutation importance</span></h3><div id="mlImp"><div class="empty">—</div></div></div>
+    <div class="card c7"><h3>Current predictions <span style="color:var(--dim)">chance of being higher</span><div class="r"><button class="btn" id="mlRefresh">Refresh</button></div></h3><div class="g2" style="margin-top:0"><div><div style="font:600 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--up);margin-bottom:6px">Most bullish</div><div id="mlTop"></div></div><div><div style="font:600 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--dn);margin-bottom:6px">Most bearish</div><div id="mlBot"></div></div></div><div id="mlPredNote" style="font-size:12px;color:var(--mut);margin-top:8px"></div></div>
+  </div>
+</section>
 </main>
 <footer>NYSE Terminal is a <b>simulator</b>. Prices, order books, volumes and headlines are generated by a market model for demonstration and paper trading — they are <b>not real-time or historical market data</b> and nothing here is investment advice. Companies come from the NYSE, Nasdaq and other exchanges. Non-US prices are shown in US dollars at approximate fixed exchange rates, and starting prices and ratios are approximate reference values.</footer>
 
 <div id="veil"></div>
 <aside id="drawer"></aside>
 <div id="pal"><div class="pbox"><input id="palIn" placeholder="Search a symbol or company, or type  b 100 jpm  ·  alert xom 120" autocomplete="off"><div class="pres" id="palRes"></div></div></div>
-<div id="help"><div class="hbox"><h2>KEYBOARD SHORTCUTS</h2><div class="hk"><kbd>/</kbd><span>Search any symbol or company</span><kbd>1 2 3</kbd><span>Markets · Screener · Portfolio</span><kbd>B S H C</kbd><span>Inside a stock: Buy · Sell · sHort · Cover</span><kbd>Ctrl + Enter</kbd><span>Submit the order ticket</span><kbd>Esc</kbd><span>Close panel or dialog</span><kbd>?</kbd><span>Show this help</span><kbd>b 100 jpm</kbd><span>In search: buy 100 JPM at market (also <b>s</b>, <b>short</b>, <b>cover</b>; add a limit like <b>b 100 jpm @295</b>)</span><kbd>alert jpm 300</kbd><span>In search: set a price alert</span></div><p style="margin-top:18px;color:var(--mut);font-size:12.5px">◐ switches Paper / Amber theme. The speed buttons fast-forward the simulated market (❚❚ pauses it). ✦ cycles the visual effects High / Low / Off if your PC struggles.</p></div></div>
+<div id="help"><div class="hbox"><h2>KEYBOARD SHORTCUTS</h2><div class="hk"><kbd>/</kbd><span>Search any symbol or company</span><kbd>1 2 3</kbd><span>Markets · Screener · Portfolio · AI Lab</span><kbd>B S H C</kbd><span>Inside a stock: Buy · Sell · sHort · Cover</span><kbd>Ctrl + Enter</kbd><span>Submit the order ticket</span><kbd>Esc</kbd><span>Close panel or dialog</span><kbd>?</kbd><span>Show this help</span><kbd>b 100 jpm</kbd><span>In search: buy 100 JPM at market (also <b>s</b>, <b>short</b>, <b>cover</b>; add a limit like <b>b 100 jpm @295</b>)</span><kbd>alert jpm 300</kbd><span>In search: set a price alert</span></div><p style="margin-top:18px;color:var(--mut);font-size:12.5px">◐ switches Paper / Amber theme. The speed buttons fast-forward the simulated market (❚❚ pauses it). ✦ cycles the visual effects High / Low / Off if your PC struggles.</p></div></div>
 <div id="live"><div class="lbox"><h2>Live quotes <span style="font:500 12px var(--mono);color:var(--mut)">optional</span></h2>
 <p>Pulls real prices from Finnhub's free API. Your key is stored only on this computer (<span class="mono">data/settings.json</span>) and sent only to Finnhub. The free tier allows 60 calls a minute: your positions, watchlist and open stock refresh about every 20 s and the rest of the universe cycles through in a few minutes. Live stocks stop their random walk. Chart history stays simulated (rescaled to the real previous close); volume and the order book stay estimated. Best used at 1× speed.</p>
 <input id="lvKey" type="password" placeholder="Finnhub API key" autocomplete="off" spellcheck="false">
@@ -699,13 +720,13 @@ async function fetchDetail(){if(!S.sel)return;try{const d=await api('/api/stock/
 async function openStock(sym){
   sym=sym.toUpperCase();if(!S.map.has(sym))return;S.sel=sym;D=null;CMP.syms=[];TSR.sym=null;T.limit='';T.stop='';T.tp='';T.sl='';
   $('#veil').classList.add('on');$('#drawer').classList.add('on');
-  buildDrawer();buildAlerts();await fetchDetail();if(S.sel!==sym)return;buildDrawerStatic();updateDrawer();drawStock();
+  buildDrawer();buildAlerts();mlOutlook(sym);await fetchDetail();if(S.sel!==sym)return;buildDrawerStatic();updateDrawer();drawStock();
   clearInterval(dTimer);dTimer=setInterval(async()=>{await fetchDetail();if(D){buildDrawerStatic();}},5000);
 }
 function closeDrawer(){try{document.activeElement&&document.activeElement.blur()}catch(e){}S.sel=null;D=null;clearInterval(dTimer);$('#veil').classList.remove('on');$('#drawer').classList.remove('on')}
 function buildDrawer(){
   const s=S.map.get(S.sel);
-  $('#drawer').innerHTML=`<div class="dh"><div class="badge" style="background:${badgeBg(s.s)}">${s.s.slice(0,4)}</div><div><h2>${esc(s.s)}</h2><p>${esc(s.n)} · ${esc(s.sec)} · ${esc(s.x)} <span id="dLive"></span></p></div><div class="dpx"><div class="p num" id="dP"></div><div class="c" id="dC"></div></div><button class="ib" id="dStar" title="Watchlist">★</button><button class="ib" id="dX" title="Close (Esc)">✕</button></div>
+  $('#drawer').innerHTML=`<div class="dh"><div class="badge" style="background:${badgeBg(s.s)}">${s.s.slice(0,4)}</div><div><h2>${esc(s.s)}</h2><p>${esc(s.n)} · ${esc(s.sec)} · ${esc(s.x)} <span id="dLive"></span> <span id="dAI"></span></p></div><div class="dpx"><div class="p num" id="dP"></div><div class="c" id="dC"></div></div><button class="ib" id="dStar" title="Watchlist">★</button><button class="ib" id="dX" title="Close (Esc)">✕</button></div>
   <div class="dbody"><div>
     <div class="card"><div class="ctl"><div class="seg" id="cRange">${['1D','1M','3M','6M','1Y'].map(r=>`<button data-r="${r}" class="${C.range===r?'on':''}">${r}</button>`).join('')}</div>
       <div class="seg" id="cType">${['candle','line','area'].map(r=>`<button data-t="${r}" class="${C.type===r?'on':''}">${r}</button>`).join('')}</div>
@@ -856,10 +877,10 @@ function frame(){
   updateTop();updateTape();
   if(S.view==='markets')renderMarkets();
   else if(S.view==='screener'){if(S.meta.tick%5===0&&['p','chg','v','mc','rng'].includes(S.sort.k)&&!S.q)computeList();renderScreener()}
-  else renderPortfolio();
+  else if(S.view==='portfolio')renderPortfolio();
   if(S.sel){updateDrawer();drawStock()}
 }
-function setView(v){S.view=v;$$('section[id^=v-]').forEach(s=>s.hidden=s.id!=='v-'+v);$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));location.hash=v;if(v==='screener'){computeList()}HM.dirty=true;frame()}
+function setView(v){S.view=v;$$('section[id^=v-]').forEach(s=>s.hidden=s.id!=='v-'+v);$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));location.hash=v;if(v==='screener'){computeList()}if(v==='ai'){mlOpen()}HM.dirty=true;frame()}
 
 /* ============ events ============ */
 document.addEventListener('click',async e=>{
@@ -874,7 +895,7 @@ document.addEventListener('click',async e=>{
   if(t.closest('#themeBtn')){try{localStorage.setItem('nt_theme',THEME_NAME==='paper'?'amber':'paper')}catch(x){}const u=new URL(location.href);u.searchParams.set('theme',THEME_NAME==='paper'?'amber':'paper');location.href=u.toString();return}
   if(t.closest('#liveBtn')){openLive();return}
   if(t.id==='live'){closeLive();return}
-  if(t.closest('#lvSave')){try{S.live=await post('/api/live',{key:$('#lvKey').value});$('#lvKey').value='';toast('<b>Live quotes on</b>Prices will start arriving within a few seconds','ok')}catch(x){toast(`<b>Key not saved</b>${esc(x.message)}`,'bad')}updateLiveBtn();renderLive();return}
+  if(t.closest('#lvSave')){try{S.live=await post('/api/live',{key:$('#lvKey').value.trim()});$('#lvKey').value='';toast('<b>Live quotes on</b>Prices will start arriving within a few seconds','ok')}catch(x){toast(`<b>Key not saved</b>${esc(x.message)}`,'bad')}updateLiveBtn();renderLive();return}
   if(t.closest('#lvDel')){try{S.live=await api('/api/live',{method:'DELETE'});await loadStocks();toast('<b>Live quotes off</b>Back to the simulation')}catch(x){toast(esc(x.message),'bad')}updateLiveBtn();renderLive();return}
   if(el=t.closest('[data-cr]')){CMP.n=+el.dataset.cr;$$('#cmpRange button').forEach(b=>b.classList.toggle('on',b===el));cmpDraw();return}
   if(el=t.closest('[data-cmprm]')){CMP.syms=CMP.syms.filter(x=>x!==el.dataset.cmprm);cmpTags();cmpDraw();return}
@@ -1016,7 +1037,7 @@ function toggleHelp(){$('#help').classList.toggle('on')}
 function shortcut(e){
   const k=e.key.toLowerCase();if($('#pal').classList.contains('on'))return false;
   if(e.key==='?'){toggleHelp();return true}
-  if(k.length===1&&'123'.includes(k)&&!S.sel){setView(['markets','screener','portfolio'][+k-1]);return true}
+  if(k.length===1&&'1234'.includes(k)&&!S.sel){setView(['markets','screener','portfolio','ai'][+k-1]);return true}
   if(S.sel&&$('#ticket')){const m={b:'buy',s:'sell',h:'short',c:'cover'};if(m[k]){T.side=m[k];$$('#tSides button').forEach(b=>b.classList.toggle('on',b.dataset.sd===T.side));updateTicket();$('#tQty').focus();$('#tQty').select();return true}}
   return false;
 }
@@ -1060,12 +1081,55 @@ function updateLiveBtn(){const l=S.live,b=$('#liveBtn');if(!l||!b)return;let c='
 function renderLive(){const l=S.live,e=$('#lvSt');if(!l||!e)return;if(!l.has_key){e.innerHTML='Status: <b>off</b> — running on the simulation only.';return}
   e.innerHTML=`Status: <b>${l.paused?'paused':'on'}</b> · key <b>${esc(l.key_hint||'')}</b><br>Stocks with a real quote: <b>${l.live_count}</b> of ${l.total} (${l.fresh_count} fresh)<br>Calls: ${l.calls} · ok: ${l.ok}${l.last_ok_ts?' · last ok '+lvAge(l.last_ok_ts)+'s ago':''}${l.last_error?'<br><span class="dn">'+esc(l.last_error)+'</span>':''}`}
 
+/* ============ v3.3: AI lab ============ */
+const ML={m:'mlp',h:5,s:'sim',poll:null,last:null};
+async function mlOutlook(sym){const e=$('#dAI');if(!e||!ML.last||!ML.last.model)return;try{const r=await api('/api/ml/predict/'+encodeURIComponent(sym));if(S.sel!==sym)return;const up=r.p>=.5;e.innerHTML=`<span class="lvb" style="color:var(--${up?'up':'dn'})" title="Model output, not advice. Test AUC ${r.auc.toFixed(3)} (0.5 = coin flip), trained on ${r.source==='csv'?'real CSV':'simulated'} history. Biggest drivers: ${r.drivers.map(d=>d[0]+' '+(d[1]>=0?'+':'')+(d[1]*100).toFixed(1)+'pp').join(', ')}">AI ${(r.p*100).toFixed(0)}% ${up?'▲':'▼'} ${r.horizon}d</span>`}catch(x){}}
+function mlOpen(){mlPoll();clearInterval(ML.poll);ML.poll=setInterval(()=>{if(S.view!=='ai'){clearInterval(ML.poll);return}mlPoll()},1000)}
+async function mlPoll(){try{ML.last=await api('/api/ml/status')}catch(e){return}mlRender()}
+function mlRender(){const d=ML.last;if(!d||!$('#mlBar'))return;const tr=d.status==='training';
+  $('#mlBar').style.width=(tr?Math.round(d.epoch/Math.max(1,d.epochs)*100):d.status==='done'?100:0)+'%';
+  $('#mlMsg').textContent=d.status==='error'?'Error: '+d.error:tr?d.msg:d.status==='done'?'Finished':'Idle';
+  $('#mlTrain').disabled=tr;$('#mlTrain').textContent=tr?'Training…':'Train model';
+  $('#mlSaved').textContent=d.model?`Saved model: ${d.model.kind==='mlp'?'neural network':'logistic'} · ${d.model.horizon}d · ${d.model.source==='csv'?'CSV':'simulated'} data · AUC ${d.model.auc.toFixed(3)}`:'No trained model yet';
+  mlLoss(d.log||[]);const r=d.result;
+  if(r){const row=(k,v,sub)=>`<tr><td style="text-align:left">${k}${sub?`<br><small style="color:var(--dim)">${sub}</small>`:''}</td><td>${v}</td></tr>`;
+    $('#mlRes').innerHTML=`<table class="tbl"><tbody>${row('Test period',r.test_from+' → '+r.test_to,r.n_test.toLocaleString()+' samples · '+r.stocks+' stocks · trained on '+r.n_train.toLocaleString())}
+    ${row('Accuracy',(r.accuracy*100).toFixed(1)+'%','always guessing the majority class: '+(r.baseline_accuracy*100).toFixed(1)+'%')}
+    ${row('AUC',r.auc.toFixed(3),'0.500 = coin flip, 1.000 = perfect ranking')}
+    ${row('Log-loss',r.logloss.toFixed(4),'a model that always says '+(r.up_rate_test*100).toFixed(0)+'% scores '+r.baseline_logloss.toFixed(4)+(r.logloss>r.baseline_logloss?' (better than the model)':''))}
+    ${row('Top-10% hit rate',(r.top_decile_acc*100).toFixed(1)+'%','how often its most confident "up" calls were right')}
+    ${row('Backtest: top 10% vs all',`<span class="${cls(r.spread)}">${pct(r.spread*100)}</span> per ${r.horizon}d`,`${pct(r.avg_top*100)} vs ${pct(r.avg_all*100)} · t-stat ${r.t_stat.toFixed(2)} over ${r.periods} periods`)}</tbody></table>
+    <p class="note" style="margin-top:12px"><b>Verdict:</b> ${esc(r.verdict)}</p>`;
+    mlEq(r);const mx=Math.max(1e-9,...r.importance.map(x=>x[1]));
+    $('#mlImp').innerHTML=r.importance.map(([k,v])=>`<div class="sb" style="grid-template-columns:110px 1fr 56px"><span class="nm mono">${k}</span><span class="tr"><span class="fl" style="left:0;width:${Math.max(0,v)/mx*100}%;background:var(--acc)"></span></span><span class="mono" style="font-size:11px;text-align:right">${v>0?'+':''}${v.toFixed(4)}</span></div>`).join('')+'<p style="font-size:12px;color:var(--mut);margin-top:8px">Higher = the model got worse when that feature was scrambled. Values near zero mean it barely used it.</p>'}
+  if(d.model&&!ML.picked){ML.picked=true;mlPicks()}
+}
+function mlLoss(log){const cv=$('#mlLoss');if(!cv)return;const{g,w,h}=setup(cv);g.clearRect(0,0,w,h);if(log.length<1){g.fillStyle=TH.axis;g.font='13px Instrument Sans,sans-serif';g.fillText('Learning curve appears while training…',16,30);return}
+  const a=log.map(x=>x[1]),b=log.map(x=>x[2]),all=[...a,...b],mn=Math.min(...all),mx=Math.max(...all),pd=(mx-mn)*.15||.01,lo=mn-pd,hi=mx+pd,padL=54,padR=14,padT=10,padB=24,pw=w-padL-padR,ph=h-padT-padB,n=Math.max(2,log.length);
+  const X=i=>padL+i/(n-1)*pw,Y=v=>padT+(1-(v-lo)/(hi-lo))*ph;g.font='11px IBM Plex Mono,monospace';g.textBaseline='middle';
+  for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,y=Y(v);g.strokeStyle=TH.grid;g.beginPath();g.moveTo(padL,y);g.lineTo(w-padR,y);g.stroke();g.fillStyle=TH.axis;g.textAlign='right';g.fillText(v.toFixed(4),padL-6,y)}
+  g.textAlign='center';g.textBaseline='top';g.fillStyle=TH.axis;g.fillText('epoch '+log.length,w/2,h-padB+8);
+  [[a,TH.acc],[b,TH.or]].forEach(([s,c])=>{g.beginPath();s.forEach((v,i)=>i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v)));g.strokeStyle=c;g.lineWidth=2;g.stroke()})}
+function mlEq(r){const cv=$('#mlEq');if(!cv)return;const{g,w,h}=setup(cv);g.clearRect(0,0,w,h);const A=r.equity_top,B=r.equity_all;if(!A||A.length<2)return;
+  const all=[...A,...B],mn=Math.min(...all),mx=Math.max(...all),pd=(mx-mn)*.12||.01,lo=mn-pd,hi=mx+pd,padL=54,padR=14,padT=10,padB=22,pw=w-padL-padR,ph=h-padT-padB,n=A.length,X=i=>padL+i/(n-1)*pw,Y=v=>padT+(1-(v-lo)/(hi-lo))*ph;
+  g.font='11px IBM Plex Mono,monospace';g.textBaseline='middle';for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,y=Y(v);g.strokeStyle=TH.grid;g.beginPath();g.moveTo(padL,y);g.lineTo(w-padR,y);g.stroke();g.fillStyle=TH.axis;g.textAlign='right';g.fillText(v.toFixed(3),padL-6,y)}
+  [[B,TH.axis,1.6],[A,TH.acc,2.2]].forEach(([s,c,lw])=>{g.beginPath();s.forEach((v,i)=>i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v)));g.strokeStyle=c;g.lineWidth=lw;g.stroke()});
+  $('#mlEqA').innerHTML=`<span style="color:${TH.acc}">— model's top 10%: ${pct((A[A.length-1]-1)*100)}</span>`;$('#mlEqB').innerHTML=`<span style="color:${TH.axis}">— all stocks equal-weight: ${pct((B[B.length-1]-1)*100)}</span>`}
+async function mlPicks(){try{const r=await api('/api/ml/predictions');const li=a=>a.map(x=>`<div class="mrow" data-s="${x.s}" style="grid-template-columns:70px 1fr 60px"><b>${x.s}</b><span class="nm">${esc(x.n)}</span><span class="mono" style="text-align:right">${(x.p*100).toFixed(0)}%</span></div>`).join('');
+  $('#mlTop').innerHTML=li(r.top);$('#mlBot').innerHTML=li(r.bottom);$('#mlPredNote').textContent=`${r.bullish} of ${r.count} stocks above 50% for the next ${r.horizon} days. These are model outputs on ${ML.last&&ML.last.model&&ML.last.model.source==='csv'?'a model trained on real CSVs applied to the app\'s simulated prices':'simulated data'}, not forecasts to act on.`}catch(e){}}
+document.addEventListener('click',async e=>{const t=e.target;let el;
+  if(el=t.closest('#mlModel button')){ML.m=el.dataset.m;$$('#mlModel button').forEach(b=>b.classList.toggle('on',b===el))}
+  else if(el=t.closest('#mlHor button')){ML.h=+el.dataset.h;$$('#mlHor button').forEach(b=>b.classList.toggle('on',b===el))}
+  else if(el=t.closest('#mlSrc button')){ML.s=el.dataset.s;$$('#mlSrc button').forEach(b=>b.classList.toggle('on',b===el))}
+  else if(t.closest('#mlTrain')){try{await post('/api/ml/train',{model:ML.m,horizon:ML.h,source:ML.s,epochs:+$('#mlEp').value||40,max_stocks:+$('#mlN').value||600});ML.picked=false;mlPoll()}catch(x){toast(`<b>Cannot train</b>${esc(x.message)}`,'bad')}}
+  else if(t.closest('#mlRefresh')){mlPicks()}
+});
 /* ============ boot ============ */
 (async function(){
   initGuilloche();initFx();
   try{await Promise.all([loadStocks(),loadMarket(),refreshAcct()]);}catch(e){document.body.insertAdjacentHTML('beforeend','<div class="toast bad" style="position:fixed;top:90px;left:50%;transform:translateX(-50%)">Cannot reach the server — is it running?</div>');return}
   buildChips();computeList();
-  const v=(location.hash||'').slice(1);setView(['markets','screener','portfolio'].includes(v)?v:'markets');
+  const v=(location.hash||'').slice(1);setView(['markets','screener','portfolio','ai'].includes(v)?v:'markets');
   connect();setInterval(()=>{refreshAcct().catch(()=>{})},10000);liveRefresh();setInterval(liveRefresh,5000);
 })();
 </script>

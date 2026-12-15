@@ -110,3 +110,9 @@ Build an installer (.exe / .msi):
     cargo tauri build
 
 The installer lands in `src-tauri\target\release\bundle\`. In the desktop app your account and settings are stored in `%APPDATA%\dev.mufaro.nyseterminal`, not in the project folder. The normal browser version (`cargo run --release` in the project root) still works as before.
+
+## AI Lab (machine learning)
+
+The **AI Lab** tab trains a logistic-regression or small neural-network classifier (pure Rust, no external ML libraries) to predict whether a stock is higher after 1, 5, 10 or 20 trading days, from 12 technical features. Data is split by date into train / validation / test with a purge gap; early stopping uses the validation set and every reported number comes from the untouched test period. It shows accuracy vs a majority-class baseline, AUC, log-loss, a decile backtest with a t-statistic, permutation feature importance, and current bullish/bearish rankings. The trained model is saved to `data/ml_model.json`, and each stock panel shows an "AI x%" chip.
+
+On the default *simulated* history there is no real pattern to learn, so results should hover around chance. To train on real prices, put daily CSVs (Date,Open,High,Low,Close,Volume) in `data/history/` named by symbol (see `tools/fetch_history.ps1`), then pick "My CSV files". Needs at least 5 files with 150+ rows. Not investment advice.

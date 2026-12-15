@@ -1,5 +1,6 @@
 mod listing;
 mod live;
+mod ml;
 mod market;
 mod trading;
 
@@ -30,6 +31,7 @@ struct App {
     speed: AtomicU32,
     live: Mutex<live::LiveState>,
     focus: Mutex<String>,
+    ml: Arc<Mutex<ml::MlState>>,
 }
 type S = Arc<App>;
 type Res = Result<Json<Value>, (StatusCode, Json<Value>)>;
@@ -258,9 +260,18 @@ async fn api_live_get(State(a): State<S>) -> Json<Value> {
 }
 
 async fn api_live_set(State(a): State<S>, Json(b): Json<Value>) -> Res {
-    let key = b.get("key").and_then(|v| v.as_str()).unwrap_or("").trim().to_string();
-    if key.len() < 8 || key.len() > 128 || !key.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-') {
-        return Err(err(StatusCode::BAD_REQUEST, "That does not look like a valid API key"));
+    let raw = b.get("key").and_then(|v| v.as_str()).unwrap_or("");
+    // tolerate pasted quotes, spaces and a "token=" prefix
+    let key: String = raw
+        .trim()
+        .trim_start_matches("token=")
+        .trim_matches(|c: char| c == '"' || c == '\'' || c.is_whitespace())
+        .to_string();
+    if key.is_empty() {
+        return Err(err(StatusCode::BAD_REQUEST, "Paste your Finnhub API key first"));
+    }
+    if key.len() < 8 || key.len() > 200 || key.chars().any(|c| c.is_whitespace() || c.is_control()) {
+        return Err(err(StatusCode::BAD_REQUEST, "That does not look like a Finnhub API key (it is usually about 20 letters and digits with no spaces)"));
     }
     live::save_key(&a.data_dir, Some(&key));
     {
@@ -284,6 +295,111 @@ async fn api_live_del(State(a): State<S>) -> Json<Value> {
         l.last_error = None;
     }
     Json(live_status(&a))
+}
+
+fn stock_series(st: &Stock, drop_last: bool) -> ml::Series {
+    let n = st.candles.len() - if drop_last { 1 } else { 0 };
+    let mut c: Vec<f64> = st.candles[..n].iter().map(|x| x.c).collect();
+    if !drop_last {
+        if let Some(l) = c.last_mut() {
+            *l = st.price;
+        }
+    }
+    ml::Series { sym: st.symbol.clone(), t: st.candles[..n].iter().map(|x| x.t).collect(), c, v: st.candles[..n].iter().map(|x| x.v.max(1.0)).collect() }
+}
+
+async fn api_ml_train(State(a): State<S>, Json(b): Json<Value>) -> Res {
+    if a.ml.lock().unwrap().status == "training" {
+        return Err(err(StatusCode::CONFLICT, "A model is already training"));
+    }
+    let model = b.get("model").and_then(|v| v.as_str()).unwrap_or("mlp");
+    let source = b.get("source").and_then(|v| v.as_str()).unwrap_or("sim");
+    if !["logit", "mlp"].contains(&model) || !["sim", "csv"].contains(&source) {
+        return Err(err(StatusCode::BAD_REQUEST, "Unknown model or data source"));
+    }
+    let horizon = b.get("horizon").and_then(|v| v.as_u64()).unwrap_or(5).clamp(1, 20) as usize;
+    let epochs = b.get("epochs").and_then(|v| v.as_u64()).unwrap_or(40).clamp(1, 200) as usize;
+    let max_stocks = b.get("max_stocks").and_then(|v| v.as_u64()).unwrap_or(600).clamp(50, 3000) as usize;
+    let series = if source == "csv" {
+        let s = ml::load_csvs(&a.data_dir);
+        if s.len() < 5 {
+            return Err(err(StatusCode::BAD_REQUEST, format!("Found {} usable CSV files in {}/history (need at least 5 with 150+ rows). See the README.", s.len(), a.data_dir)));
+        }
+        s
+    } else {
+        let m = a.market.lock().unwrap();
+        let mut idx: Vec<usize> = (0..m.stocks.len()).collect();
+        idx.sort_by(|&x, &y| (m.stocks[y].price * m.stocks[y].shares).partial_cmp(&(m.stocks[x].price * m.stocks[x].shares)).unwrap());
+        idx.truncate(max_stocks);
+        idx.into_iter().map(|i| stock_series(&m.stocks[i], true)).collect()
+    };
+    let params = ml::Params { model: model.into(), horizon, epochs, source: source.into(), max_stocks };
+    let state = a.ml.clone();
+    let dir = a.data_dir.clone();
+    {
+        let mut s = state.lock().unwrap();
+        s.status = "training".into();
+        s.msg = "Starting…".into();
+        s.log.clear();
+        s.epoch = 0;
+        s.epochs = epochs;
+        s.result = None;
+        s.error = None;
+    }
+    tokio::task::spawn_blocking(move || {
+        let st2 = state.clone();
+        if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| ml::run_training(series, params, state, dir))).is_err() {
+            let mut s = st2.lock().unwrap();
+            s.status = "error".into();
+            s.error = Some("Training crashed unexpectedly".into());
+        }
+    });
+    Ok(Json(json!({"ok": true})))
+}
+
+async fn api_ml_status(State(a): State<S>) -> Json<Value> {
+    let s = a.ml.lock().unwrap();
+    Json(json!({
+        "status": s.status, "msg": s.msg, "epoch": s.epoch, "epochs": s.epochs, "error": s.error,
+        "log": s.log, "result": s.result,
+        "model": s.model.as_ref().map(|t| json!({"kind": t.kind, "horizon": t.horizon, "source": t.source, "trained_at": t.trained_at, "auc": t.test_auc, "acc": t.test_acc})),
+    }))
+}
+
+async fn api_ml_predictions(State(a): State<S>) -> Res {
+    let Some(model) = a.ml.lock().unwrap().model.clone() else {
+        return Err(err(StatusCode::BAD_REQUEST, "Train a model first"));
+    };
+    let m = a.market.lock().unwrap();
+    let mut rows: Vec<(String, f32)> = vec![];
+    for st in m.stocks.iter() {
+        if st.candles.len() < 60 {
+            continue;
+        }
+        let s = stock_series(st, false);
+        if let Some(f) = ml::latest_features(&s) {
+            rows.push((st.symbol.clone(), ml::predict_raw(&model, &f)));
+        }
+    }
+    rows.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap());
+    let n = rows.len();
+    let fmt = |r: &[(String, f32)]| -> Vec<Value> {
+        r.iter().map(|(s, p)| { let st = &m.stocks[m.index[s]]; json!({"s": s, "n": st.name, "x": st.exch, "p": p, "px": st.price}) }).collect()
+    };
+    let up = rows.iter().filter(|r| r.1 >= 0.5).count();
+    Ok(Json(json!({"top": fmt(&rows[..rows.len().min(15)]), "bottom": fmt(&rows[n.saturating_sub(15)..]), "count": n, "bullish": up, "horizon": model.horizon})))
+}
+
+async fn api_ml_predict_one(State(a): State<S>, Path(sym): Path<String>) -> Res {
+    let Some(model) = a.ml.lock().unwrap().model.clone() else {
+        return Err(err(StatusCode::NOT_FOUND, "no model"));
+    };
+    let m = a.market.lock().unwrap();
+    let Some(&i) = m.index.get(&sym.to_uppercase()) else { return Err(err(StatusCode::NOT_FOUND, "unknown symbol")) };
+    let s = stock_series(&m.stocks[i], false);
+    let Some(f) = ml::latest_features(&s) else { return Err(err(StatusCode::NOT_FOUND, "not enough history")) };
+    let (p, d) = ml::explain(&model, &f);
+    Ok(Json(json!({"p": p, "horizon": model.horizon, "auc": model.test_auc, "source": model.source, "drivers": d})))
 }
 
 async fn ws_handler(ws: WebSocketUpgrade, State(a): State<S>) -> impl IntoResponse {
@@ -374,7 +490,13 @@ pub async fn run_server(ready: Option<std::sync::mpsc::Sender<u16>>) {
         speed: AtomicU32::new(1),
         live: Mutex::new(live::LiveState::default()),
         focus: Mutex::new(String::new()),
+        ml: Arc::new(Mutex::new(ml::MlState { status: "idle".into(), ..Default::default() })),
     });
+    if let Ok(j) = std::fs::read_to_string(format!("{}/ml_model.json", app.data_dir)) {
+        if let Ok(t) = serde_json::from_str::<ml::Trained>(&j) {
+            app.ml.lock().unwrap().model = Some(t);
+        }
+    }
     {
         let k = live::load_key(&app.data_dir);
         if k.is_some() {
@@ -479,6 +601,10 @@ pub async fn run_server(ready: Option<std::sync::mpsc::Sender<u16>>) {
         .route("/api/alert", post(api_alert_add))
         .route("/api/alert/:id", delete(api_alert_del))
         .route("/api/speed", post(api_speed))
+        .route("/api/ml/train", post(api_ml_train))
+        .route("/api/ml/status", get(api_ml_status))
+        .route("/api/ml/predictions", get(api_ml_predictions))
+        .route("/api/ml/predict/:sym", get(api_ml_predict_one))
         .route("/api/live", get(api_live_get).post(api_live_set).delete(api_live_del))
         .route("/ws", get(ws_handler))
         .with_state(app);
